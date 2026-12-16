@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English B2</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f5f7;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --border: #d2d2d7;
+  --border-soft: #e8e8ed;
+  --accent: #1d1d1f;
+  --green: #34c759;
+  --orange: #ff9500;
+  --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-soft);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.header {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 980px; margin: 0 auto;
+  padding: 0 20px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.tabs { display: flex; gap: 4px; background: var(--bg-soft); padding: 3px; border-radius: 10px; }
+.tab {
+  padding: 7px 14px; border-radius: 7px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer;
+  border: none; background: transparent;
+  transition: all 0.15s; font-family: inherit; white-space: nowrap;
+}
+.tab.active { background: white; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+.main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== TRAINER ===== */
+.trainer-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 640px; margin: 0 auto 18px; gap: 12px; flex-wrap: wrap;
+}
+.direction-toggle {
+  display: flex; background: white; padding: 3px;
+  border-radius: 10px; border: 1px solid var(--border);
+}
+.dir-btn {
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  padding: 7px 14px; border-radius: 7px;
+  border: none; background: transparent;
+  cursor: pointer; color: var(--text-muted);
+  transition: all 0.15s;
+}
+.dir-btn.active { background: var(--accent); color: white; }
+.autoplay-toggle {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-muted);
+  cursor: pointer; user-select: none;
+}
+.autoplay-toggle input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+
+/* stage tabs */
+.stage-tabs {
+  display: flex;
+  gap: 4px;
+  background: white;
+  padding: 4px;
+  border-radius: 12px;
+  max-width: 640px;
+  margin: 0 auto 14px;
+  box-shadow: var(--shadow);
+}
+.stage-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.stage-tab.active { background: var(--accent); color: white; }
+.stage-title { font-size: 14px; font-weight: 500; }
+.stage-count { font-size: 11px; opacity: 0.7; }
+.stage-tab.active .stage-count { opacity: 0.85; }
+
+.stage-info {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+  min-height: 20px;
+}
+
+.trainer-progress {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; color: var(--text-muted);
+  margin-bottom: 10px; max-width: 640px; margin-left: auto; margin-right: auto;
+  gap: 12px;
+}
+.progress-bar {
+  max-width: 640px; height: 4px; background: var(--border-soft);
+  border-radius: 100px; overflow: hidden; margin: 0 auto 28px;
+}
+.progress-fill { height: 100%; background: var(--text); border-radius: 100px; transition: width 0.3s; }
+
+.trainer-card {
+  background: white; border-radius: 18px; padding: 56px 40px;
+  min-height: 320px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  box-shadow: var(--shadow); margin: 0 auto 20px;
+  max-width: 640px; cursor: pointer;
+  transition: transform 0.1s; user-select: none;
+}
+.trainer-card.no-click { cursor: default; }
+.trainer-card:not(.no-click):active { transform: scale(0.995); }
+
+.card-word-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap;
+}
+.card-word {
+  font-size: 40px; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15;
+  word-break: break-word;
+}
+.card-translation { font-size: 22px; color: var(--text-muted); margin-top: 10px; }
+.card-example {
+  font-size: 15px; color: var(--text-muted);
+  font-style: italic; margin-top: 22px;
+  max-width: 500px; line-height: 1.55;
+}
+.card-example mark {
+  background: transparent; color: var(--text);
+  font-weight: 600; font-style: normal;
+  text-decoration: underline; text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.reveal-hint {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 26px; padding: 7px 14px;
+  border-radius: 100px; background: var(--bg-soft);
+}
+.speak-btn {
+  background: var(--bg-soft); border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted);
+  transition: all 0.15s; flex-shrink: 0;
+}
+.speak-btn:hover { background: var(--border-soft); color: var(--text); }
+.speak-btn svg { width: 18px; height: 18px; }
+
+.trainer-controls {
+  display: flex; gap: 12px; justify-content: center;
+  margin-bottom: 20px; min-height: 48px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: inherit; font-size: 15px; font-weight: 500;
+  padding: 12px 24px; border-radius: 10px;
+  border: none; cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg-soft); color: var(--text);
+}
+.btn:hover { background: var(--border-soft); }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: black; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg-soft); }
+.btn-small { font-size: 13px; padding: 8px 14px; }
+
+.reset-row { text-align: center; }
+.reset-row .hint {
+  display: block; font-size: 12px; color: var(--text-muted);
+  margin-top: 14px;
+}
+kbd {
+  font-family: -apple-system, BlinkMacSystemFont, monospace;
+  font-size: 11px; padding: 1px 5px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text-muted);
+}
+
+.done-msg { text-align: center; padding: 40px 20px; }
+.done-msg h2 { font-size: 24px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+.done-msg p { color: var(--text-muted); font-size: 15px; }
+
+/* ===== WORDS ===== */
+.toolbar {
+  display: flex; gap: 12px; margin-bottom: 20px;
+  align-items: center; flex-wrap: wrap;
+}
+.search-input {
+  flex: 1; min-width: 200px;
+  padding: 12px 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: white;
+  font-family: inherit; font-size: 15px; color: var(--text);
+  outline: none; transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--text-muted); }
+.filter-toggle {
+  display: flex; gap: 4px; background: white; padding: 3px;
+  border-radius: 10px; border: 1px solid var(--border);
+}
+.filter-btn {
+  font-family: inherit; font-size: 13px; padding: 7px 12px;
+  border-radius: 7px; border: none; background: transparent;
+  cursor: pointer; color: var(--text-muted); transition: all 0.15s;
+}
+.filter-btn.active { background: var(--accent); color: white; }
+
+.word-list {
+  background: white; border-radius: 14px;
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.word-row {
+  display: flex; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid var(--border-soft);
+  gap: 16px; cursor: pointer; transition: background 0.1s;
+}
+.word-row:hover { background: #fafafa; }
+.word-row:last-child { border-bottom: none; }
+.word-status { width: 9px; height: 9px; border-radius: 50%; background: transparent; border: 1.5px solid var(--border); flex-shrink: 0; transition: all 0.15s; }
+.word-status.learning { background: var(--orange); border-color: var(--orange); }
+.word-status.known { background: var(--green); border-color: var(--green); }
+.word-en { flex: 1; font-weight: 500; font-size: 15px; }
+.word-ru { flex: 1; color: var(--text-muted); font-size: 15px; text-align: right; }
+.empty {
+  text-align: center; padding: 40px;
+  color: var(--text-muted); background: white;
+  border-radius: 14px; box-shadow: var(--shadow);
+}
+
+/* ===== GRAMMAR ===== */
+.grammar-list { display: flex; flex-direction: column; gap: 10px; }
+.grammar-item { background: white; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.grammar-head {
+  padding: 18px 22px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  user-select: none; transition: background 0.15s; gap: 12px;
+}
+.grammar-head:hover { background: #fafafa; }
+.grammar-title { font-weight: 600; font-size: 16px; }
+.grammar-toggle { color: var(--text-muted); font-size: 22px; transition: transform 0.2s; line-height: 1; flex-shrink: 0; }
+.grammar-item.open .grammar-toggle { transform: rotate(45deg); }
+.grammar-body { display: none; padding: 18px 22px 22px; border-top: 1px solid var(--border-soft); }
+.grammar-item.open .grammar-body { display: block; }
+.grammar-rule { font-size: 15px; margin-bottom: 16px; line-height: 1.6; }
+.grammar-rule code {
+  background: var(--bg-soft); padding: 2px 6px; border-radius: 5px;
+  font-size: 13px; font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+.grammar-examples { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.grammar-examples li {
+  font-size: 14px; padding: 10px 14px;
+  background: var(--bg-soft); border-radius: 8px; line-height: 1.5;
+}
+
+/* ===== SYNC / BACKUP ===== */
+.sync-bar {
+  display: flex; gap: 8px; justify-content: center;
+  flex-wrap: wrap; margin-top: 14px;
+}
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--accent); color: white;
+  padding: 10px 18px; border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  opacity: 0; pointer-events: none;
+  transition: all 0.2s; z-index: 300;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; z-index: 200;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: white; border-radius: 18px;
+  padding: 24px; width: 100%; max-width: 480px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.16);
+}
+.modal-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+.modal-textarea {
+  width: 100%; height: 110px; padding: 12px;
+  border-radius: 10px; border: 1px solid var(--border);
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px; resize: none; outline: none;
+  margin-bottom: 14px;
+}
+.modal-textarea:focus { border-color: var(--accent); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .header-inner { padding: 0 16px; }
+  .main { padding: 20px 16px 60px; }
+  .trainer-card { padding: 44px 22px; min-height: 280px; }
+  .card-word { font-size: 28px; }
+  .card-translation { font-size: 18px; }
+  .word-row { padding: 12px 16px; flex-wrap: wrap; }
+  .word-ru { text-align: left; flex-basis: 100%; padding-left: 25px; margin-top: -4px; font-size: 14px; }
+  .brand { display: none; }
+  .stage-title { font-size: 13px; }
+  .btn { padding: 11px 18px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">English B2</div>
+    <div class="tabs">
+      <button class="tab active" data-view="trainer">Тренажёр</button>
+      <button class="tab" data-view="words">Слова</button>
+      <button class="tab" data-view="grammar">Грамматика</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div id="view-trainer" class="view active">
+    <div class="trainer-toolbar">
+      <div class="direction-toggle">
+        <button class="dir-btn active" data-dir="en-ru" onclick="setDirection('en-ru')">EN → RU</button>
+        <button class="dir-btn" data-dir="ru-en" onclick="setDirection('ru-en')">RU → EN</button>
+      </div>
+      <label class="autoplay-toggle">
+        <input type="checkbox" id="autoplayToggle" onchange="toggleAutoplay(this.checked)">
+        <span>Автоозвучка</span>
+      </label>
+    </div>
+
+    <div class="stage-tabs">
+      <button class="stage-tab active" data-stage="1" onclick="switchStage(1)">
+        <span class="stage-title">Все</span>
+        <span class="stage-count" id="stageCount1">0</span>
+      </button>
+      <button class="stage-tab" data-stage="2" onclick="switchStage(2)">
+        <span class="stage-title">Учу</span>
+        <span class="stage-count" id="stageCount2">0</span>
+      </button>
+      <button class="stage-tab" data-stage="3" onclick="switchStage(3)">
+        <span class="stage-title">Знаю</span>
+        <span class="stage-count" id="stageCount3">0</span>
+      </button>
+    </div>
+
+    <div class="stage-info" id="stageInfo"></div>
+
+    <div class="trainer-progress">
+      <span id="progressText">—</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="trainer-card" id="trainerCard"></div>
+    <div class="trainer-controls" id="trainerControls"></div>
+    <div class="reset-row">
+      <div class="sync-bar">
+        <button class="btn btn-ghost btn-small" onclick="exportData()">Скопировать / Скачать данные</button>
+        <button class="btn btn-ghost btn-small" onclick="openImportModal()">Вставить данные</button>
+        <button class="btn btn-ghost btn-small" onclick="resetProgress()">Сбросить</button>
+      </div>
+      <span class="hint">
+        <kbd>Пробел</kbd> / <kbd>→</kbd> знаю · <kbd>←</kbd> не знаю · <kbd>S</kbd> озвучить
+      </span>
+    </div>
+  </div>
+
+  <div id="view-words" class="view">
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Поиск по слову или переводу..." oninput="renderWords()">
+      <div class="filter-toggle">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Все</button>
+        <button class="filter-btn" data-filter="new" onclick="setFilter('new', this)">Новые</button>
+        <button class="filter-btn" data-filter="learning" onclick="setFilter('learning', this)">Учу</button>
+        <button class="filter-btn" data-filter="known" onclick="setFilter('known', this)">Знаю</button>
+      </div>
+    </div>
+    <div id="wordList" class="word-list"></div>
+  </div>
+
+  <div id="view-grammar" class="view">
+    <div class="grammar-list" id="grammarList"></div>
+  </div>
+
+</div>
+
+<div class="modal-backdrop" id="importModal" onclick="if(event.target===this) closeImportModal()">
+  <div class="modal-box">
+    <h3>Вставить данные прогресса</h3>
+    <p>Вставь сюда строку из WhatsApp или выбери сохранённый .json файл.</p>
+    <textarea class="modal-textarea" id="importTextarea" placeholder="Вставь код прогресса сюда..."></textarea>
+    <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="handleFileImport(event)">
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-small" onclick="document.getElementById('importFileInput').click()">Выбрать файл</button>
+      <button class="btn btn-ghost btn-small" onclick="closeImportModal()">Отмена</button>
+      <button class="btn btn-primary btn-small" onclick="applyImportedData()">Загрузить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ
+   ============================================================ */
+
+const WORDS = [
+  { en: "abandon", ru: "покидать, оставлять", example: "They abandoned the project halfway through." },
+  { en: "abundant", ru: "изобилующий, богатый", example: "The region has abundant natural resources." },
+  { en: "accommodate", ru: "размещать, вмещать", example: "The hotel can accommodate up to 500 guests." },
+  { en: "acknowledge", ru: "признавать", example: "He acknowledged his mistake openly." },
+  { en: "adequate", ru: "достаточный, адекватный", example: "The salary is adequate for our needs." },
+  { en: "ambiguous", ru: "двусмысленный", example: "His answer was deliberately ambiguous." },
+  { en: "anticipate", ru: "предвидеть, ожидать", example: "We anticipate a rise in prices." },
+  { en: "apparent", ru: "очевидный", example: "It was apparent that she was upset." },
+  { en: "assess", ru: "оценивать", example: "We need to assess the risks first." },
+  { en: "assume", ru: "предполагать", example: "I assumed you'd be late." },
+  { en: "attain", ru: "достигать", example: "She attained her goal through hard work." },
+  { en: "authentic", ru: "подлинный", example: "This is an authentic Italian restaurant." },
+  { en: "aware of", ru: "осведомлённый о", example: "Are you aware of the new rules?" },
+  { en: "benefit from", ru: "получать выгоду от", example: "Everyone benefits from free education." },
+  { en: "boost", ru: "повышать, усиливать", example: "The win boosted the team's morale." },
+  { en: "breakthrough", ru: "прорыв", example: "Scientists made a major breakthrough." },
+  { en: "burden", ru: "бремя, обременять", example: "The debt became a heavy burden." },
+  { en: "capacity", ru: "вместимость; способность", example: "The stadium has a capacity of 80,000." },
+  { en: "cease", ru: "прекращать", example: "The company ceased operations last year." },
+  { en: "coherent", ru: "связный, последовательный", example: "She gave a coherent explanation." },
+  { en: "commit to", ru: "обязываться, посвящать себя", example: "I've committed to a new diet." },
+  { en: "compelling", ru: "убедительный", example: "The evidence was compelling." },
+  { en: "compensate for", ru: "компенсировать", example: "Nothing can compensate for lost time." },
+  { en: "comply with", ru: "соблюдать", example: "All staff must comply with the rules." },
+  { en: "comprehensive", ru: "всеобъемлющий", example: "The report is comprehensive and detailed." },
+  { en: "compromise on", ru: "идти на компромисс в", example: "We shouldn't compromise on quality." },
+  { en: "conceal", ru: "скрывать", example: "He concealed his true feelings." },
+  { en: "confront", ru: "сталкиваться с", example: "We must confront these problems directly." },
+  { en: "consensus", ru: "консенсус", example: "There is a broad consensus on this issue." },
+  { en: "considerable", ru: "значительный", example: "She has considerable experience in sales." },
+  { en: "consistent", ru: "последовательный", example: "His results are consistent." },
+  { en: "constitute", ru: "составлять", example: "Women constitute half the workforce." },
+  { en: "contemporary", ru: "современный", example: "She collects contemporary art." },
+  { en: "contradict", ru: "противоречить", example: "The data contradicts the theory." },
+  { en: "controversial", ru: "спорный", example: "It was a highly controversial decision." },
+  { en: "convey", ru: "передавать (смысл)", example: "Words can't convey how I feel." },
+  { en: "cope with", ru: "справляться с", example: "She copes well with stress." },
+  { en: "crucial", ru: "ключевой, решающий", example: "Sleep is crucial for health." },
+  { en: "cultivate", ru: "культивировать", example: "He cultivates a garden in his backyard." },
+  { en: "decline", ru: "снижаться; отклонять", example: "Sales declined by 20 percent." },
+  { en: "dedicate to", ru: "посвящать", example: "She dedicated her life to science." },
+  { en: "deem", ru: "считать, полагать", example: "The court deemed the evidence invalid." },
+  { en: "deliberate", ru: "намеренный; обдумывать", example: "It was a deliberate attempt to mislead." },
+  { en: "denote", ru: "обозначать", example: "Red denotes danger." },
+  { en: "deprive of", ru: "лишать", example: "They were deprived of sleep." },
+  { en: "derive from", ru: "происходить от", example: "The word derives from Latin." },
+  { en: "detrimental effect", ru: "пагубное влияние", example: "Smoking has a detrimental effect on health." },
+  { en: "deteriorate", ru: "ухудшаться", example: "His health deteriorated rapidly." },
+  { en: "devote to", ru: "посвящать", example: "He devotes his free time to music." },
+  { en: "diminish", ru: "уменьшаться", example: "The pain gradually diminished." },
+  { en: "distinguish", ru: "различать", example: "Can you distinguish between the twins?" },
+  { en: "distort", ru: "искажать", example: "The media distorted the facts." },
+  { en: "diverse", ru: "разнообразный", example: "The city has a diverse population." },
+  { en: "dubious", ru: "сомнительный", example: "I'm dubious about his intentions." },
+  { en: "dwell on", ru: "задерживаться (на мыслях)", example: "Don't dwell on your mistakes." },
+  { en: "draw attention to", ru: "обращать внимание на", example: "Let me draw attention to this fact." },
+  { en: "elaborate", ru: "подробно излагать", example: "Could you elaborate on that point?" },
+  { en: "eliminate", ru: "устранять", example: "We need to eliminate all errors." },
+  { en: "emerge", ru: "появляться", example: "New evidence has emerged." },
+  { en: "emphasize", ru: "подчёркивать", example: "He emphasized the importance of teamwork." },
+  { en: "endure", ru: "выносить, терпеть", example: "She endured years of hardship." },
+  { en: "enhance", ru: "улучшать", example: "The software enhances productivity." },
+  { en: "entail", ru: "влечь за собой", example: "The job entails a lot of travel." },
+  { en: "evaluate", ru: "оценивать", example: "We need to evaluate the results." },
+  { en: "evident", ru: "очевидный", example: "It's evident that he's lying." },
+  { en: "exceed", ru: "превышать", example: "The cost must not exceed the budget." },
+  { en: "explicit", ru: "явный", example: "He gave explicit instructions." },
+  { en: "exploit", ru: "эксплуатировать", example: "Companies often exploit cheap labor." },
+  { en: "facilitate", ru: "облегчать, способствовать", example: "The app facilitates communication." },
+  { en: "feasible", ru: "осуществимый", example: "Is this plan even feasible?" },
+  { en: "fluctuate", ru: "колебаться", example: "Prices fluctuate throughout the year." },
+  { en: "fluency", ru: "беглость (речи)", example: "She speaks with remarkable fluency." },
+  { en: "foster", ru: "способствовать", example: "The program fosters creativity." },
+  { en: "framework", ru: "структура, рамки", example: "We need a legal framework for this." },
+  { en: "grasp", ru: "понимать, схватывать", example: "I couldn't grasp the concept at first." },
+  { en: "hinder", ru: "препятствовать", example: "Bad weather hindered the rescue." },
+  { en: "hypothesis", ru: "гипотеза", example: "The hypothesis was proven wrong." },
+  { en: "implausible", ru: "неправдоподобный", example: "His explanation sounds implausible." },
+  { en: "imply", ru: "подразумевать", example: "Are you implying that I lied?" },
+  { en: "impose", ru: "навязывать", example: "They imposed new taxes on imports." },
+  { en: "in vain", ru: "напрасно, впустую", example: "All our efforts were in vain." },
+  { en: "incentive", ru: "стимул", example: "Bonuses are a strong incentive." },
+  { en: "incline", ru: "склоняться", example: "I incline to agree with you." },
+  { en: "inevitable", ru: "неизбежный", example: "Change is inevitable." },
+  { en: "inevitably", ru: "неизбежно", example: "Prices will inevitably rise." },
+  { en: "infer", ru: "делать вывод", example: "We can infer that he was lying." },
+  { en: "inherent", ru: "присущий", example: "Risk is inherent in any business." },
+  { en: "insight", ru: "понимание, проницательность", example: "The book offers deep insights." },
+  { en: "integrate", ru: "интегрировать", example: "The new system is fully integrated." },
+  { en: "interpret", ru: "интерпретировать", example: "How do you interpret these results?" },
+  { en: "intervene", ru: "вмешиваться", example: "The government had to intervene." },
+  { en: "intricate", ru: "сложный, запутанный", example: "The watch has an intricate design." },
+  { en: "justify", ru: "оправдывать", example: "Nothing can justify such cruelty." },
+  { en: "keep under control", ru: "держать под контролем", example: "We must keep the situation under control." },
+  { en: "legitimate", ru: "законный", example: "That's a legitimate concern." },
+  { en: "maintain", ru: "поддерживать; утверждать", example: "He maintained his innocence." },
+  { en: "manipulate", ru: "манипулировать", example: "He manipulated the data." },
+  { en: "mitigate", ru: "смягчать", example: "Steps were taken to mitigate the damage." },
+  { en: "notion", ru: "понятие", example: "I reject that notion entirely." },
+  { en: "nuance", ru: "нюанс", example: "The translation loses some nuance." },
+  { en: "objective", ru: "цель; объективный", example: "Our main objective is growth." },
+  { en: "obstacle", ru: "препятствие", example: "Language is no longer an obstacle." },
+  { en: "obtain", ru: "получать", example: "You must obtain permission first." },
+  { en: "occur", ru: "происходить", example: "The accident occurred at night." },
+  { en: "on the right track", ru: "на правильном пути", example: "It seems we are on the right track." },
+  { en: "overestimate", ru: "переоценивать", example: "They overestimated their abilities." },
+  { en: "perceive", ru: "воспринимать", example: "He is perceived as a strong leader." },
+  { en: "persist", ru: "настаивать; сохраняться", example: "The problem persists." },
+  { en: "perspective", ru: "перспектива", example: "Let's look at it from a different perspective." },
+  { en: "phenomenon", ru: "явление", example: "Social media is a modern phenomenon." },
+  { en: "plausible", ru: "правдоподобный", example: "That sounds like a plausible explanation." },
+  { en: "point out", ru: "указывать на", example: "I'd like to point out that time is running out." },
+  { en: "precise", ru: "точный", example: "Give me the precise numbers." },
+  { en: "prejudice", ru: "предубеждение", example: "We must fight against prejudice." },
+  { en: "prevail", ru: "преобладать", example: "Justice will prevail in the end." },
+  { en: "profound", ru: "глубокий", example: "The book had a profound impact on me." },
+  { en: "promote", ru: "продвигать", example: "She was promoted to manager." },
+  { en: "pursue", ru: "преследовать (цель)", example: "He decided to pursue a career in law." },
+  { en: "rational", ru: "рациональный", example: "Try to make a rational decision." },
+  { en: "refine", ru: "уточнять, совершенствовать", example: "We need to refine our strategy." },
+  { en: "reinforce", ru: "усиливать", example: "The results reinforce our theory." },
+  { en: "reluctant", ru: "неохотный", example: "She was reluctant to talk about it." },
+  { en: "reluctant to", ru: "неохотно делающий что-то", example: "She was reluctant to admit her mistake." },
+  { en: "rely on", ru: "полагаться на", example: "You can rely on me." },
+  { en: "render", ru: "делать, превращать", example: "The storm rendered the road impassable." },
+  { en: "resilient", ru: "устойчивый", example: "Children are remarkably resilient." },
+  { en: "restrain", ru: "сдерживать", example: "He could barely restrain his anger." },
+  { en: "retain", ru: "сохранять", example: "The company retains all rights." },
+  { en: "reveal", ru: "раскрывать", example: "The survey revealed surprising facts." },
+  { en: "ridiculously expensive", ru: "смехотворно дорогой", example: "That handbag is ridiculously expensive." },
+  { en: "seek", ru: "искать", example: "She is seeking new opportunities." },
+  { en: "significant", ru: "значительный", example: "There was a significant improvement." },
+  { en: "simultaneous", ru: "одновременный", example: "The events were simultaneous." },
+  { en: "sincerely", ru: "искренне", example: "I sincerely hope your dream comes true." },
+  { en: "sophisticated", ru: "изощрённый, сложный", example: "It's a highly sophisticated system." },
+  { en: "specify", ru: "указывать", example: "Please specify the exact time." },
+  { en: "stable", ru: "стабильный", example: "The patient is in stable condition." },
+  { en: "straightforward", ru: "прямой, понятный", example: "The instructions are straightforward." },
+  { en: "strive", ru: "стремиться", example: "We strive for excellence." },
+  { en: "subsequent", ru: "последующий", example: "Subsequent events proved him right." },
+  { en: "substantial", ru: "существенный", example: "She made a substantial contribution." },
+  { en: "subtle", ru: "тонкий, едва различимый", example: "There's a subtle difference between the two." },
+  { en: "sufficient", ru: "достаточный", example: "We have sufficient time to finish." },
+  { en: "sustain", ru: "поддерживать", example: "The economy cannot sustain such growth." },
+  { en: "tackle", ru: "решать (проблему)", example: "We must tackle climate change now." },
+  { en: "take measures", ru: "принимать меры", example: "They need to take measures urgently." },
+  { en: "tangible", ru: "осязаемый", example: "We saw tangible results within a month." },
+  { en: "tend to", ru: "склоняться к", example: "I tend to think we need more practice." },
+  { en: "thrive", ru: "процветать", example: "The business is thriving." },
+  { en: "transmit", ru: "передавать", example: "The disease is transmitted through air." },
+  { en: "turn a blind eye to", ru: "закрывать глаза на", example: "The manager turned a blind eye to the problem." },
+  { en: "undergo", ru: "претерпевать", example: "The city has undergone major changes." },
+  { en: "undermine", ru: "подрывать", example: "This could undermine public trust." },
+  { en: "undertake", ru: "предпринимать", example: "They undertook a major research project." },
+  { en: "unique", ru: "уникальный", example: "Each fingerprint is unique." },
+  { en: "utilize", ru: "использовать", example: "We utilize the latest technology." },
+  { en: "utterly unreliable", ru: "совершенно ненадёжный", example: "This source is utterly unreliable." },
+  { en: "vague", ru: "расплывчатый", example: "His answer was vague and evasive." },
+  { en: "verify", ru: "проверять", example: "Please verify your email address." },
+  { en: "viable", ru: "жизнеспособный", example: "Is this a viable business model?" },
+  { en: "vulnerable", ru: "уязвимый", example: "Elderly people are more vulnerable to disease." },
+  { en: "a way out", ru: "выход (из ситуации)", example: "There's always a way out." },
+  { en: "yield", ru: "давать (результат); уступать", example: "The experiment yielded surprising results." },
+  { en: "account for", ru: "объяснять; составлять", example: "Women account for half the staff." },
+  { en: "accountable for", ru: "ответственный за", example: "Managers are accountable for results." },
+  { en: "accustomed to", ru: "привыкший к", example: "I'm accustomed to getting up early." },
+  { en: "adhere to", ru: "придерживаться", example: "We adhere to strict safety standards." },
+  { en: "appeal to", ru: "привлекать; обращаться", example: "The idea appeals to young people." },
+  { en: "apply for", ru: "подавать заявку на", example: "She applied for a scholarship." },
+  { en: "attribute to", ru: "приписывать", example: "He attributes his success to luck." },
+  { en: "capable of", ru: "способный на", example: "She is capable of great things." },
+  { en: "cater for", ru: "обслуживать", example: "The hotel caters for families." },
+  { en: "coincidence", ru: "совпадение", example: "I don't believe in coincidences." },
+  { en: "collide with", ru: "сталкиваться с", example: "The car collided with a tree." },
+  { en: "come true", ru: "сбываться (о мечте)", example: "I hope your dream will come true." },
+  { en: "comment on", ru: "комментировать", example: "He refused to comment on the issue." },
+  { en: "concentrate on", ru: "концентрироваться на", example: "Focus and concentrate on the task." },
+  { en: "contribute to", ru: "способствовать", example: "Exercise contributes to good health." },
+  { en: "deal with", ru: "иметь дело с", example: "I'll deal with this problem tomorrow." },
+  { en: "engage in", ru: "участвовать в", example: "They engage in regular exercise." },
+  { en: "insist on", ru: "настаивать на", example: "She insisted on paying." },
+  { en: "object to", ru: "возражать против", example: "Many people object to the plan." },
+  { en: "pertain to", ru: "относиться к", example: "These rules pertain to everyone." },
+  { en: "refer to", ru: "ссылаться на", example: "He referred to the report several times." },
+  { en: "resort to", ru: "прибегать к", example: "Never resort to violence." },
+  { en: "subscribe to", ru: "подписываться на", example: "I subscribe to several magazines." },
+  { en: "succeed in", ru: "преуспевать в", example: "She succeeded in passing the exam." },
+  { en: "susceptible to", ru: "подверженный", example: "Young children are susceptible to colds." },
+  { en: "sympathize with", ru: "сочувствовать", example: "I sympathize with your situation." },
+  // ===== Урок 227 =====
+  { en: "on the contrary", ru: "наоборот, напротив", example: "On the contrary, it was a crucial mistake." },
+  { en: "as far as I'm concerned", ru: "что касается меня; на мой взгляд", example: "As far as I'm concerned, he fully supports this idea." },
+  { en: "as far as ... is concerned", ru: "что касается (чего-либо)", example: "As far as learning English is concerned, it's quite easy." },
+  { en: "on the one hand", ru: "с одной стороны", example: "On the one hand, it can bring you plenty of money." },
+  { en: "in short", ru: "короче говоря, вкратце", example: "In short, everything went very well." },
+  { en: "to be brief", ru: "если говорить кратко", example: "To be brief, those conditions were far from being perfect." },
+  { en: "to cut a long story short", ru: "короче говоря (без долгих деталей)", example: "To cut a long story short, we missed the flight." },
+  { en: "on the whole", ru: "в целом, в общем и целом", example: "On the whole, it was an outstanding achievement." },
+  { en: "to be sure", ru: "безусловно, надо сказать", example: "To be sure, no one expected it." },
+  { en: "generally speaking", ru: "вообще говоря, в целом", example: "Generally speaking, the situation is quite satisfactory." },
+  { en: "figure out", ru: "разобраться, понять, вычислить", example: "I can't figure out what should be done in this situation." },
+  { en: "live up to", ru: "оправдывать (ожидания, надежды)", example: "The movie didn't live up to my expectations." },
+  { en: "far from", ru: "далеко не (идеальный и т.п.)", example: "These conditions are far from being perfect." },
+  { en: "go on", ru: "продолжать (делать что-то)", example: "The price will go on increasing." },
+  { en: "keen on", ru: "увлекаться чем-то, интересоваться", example: "He is really keen on music." },
+  { en: "fond of", ru: "любить, питать симпатию к", example: "I am fond of sport." },
+  { en: "typical of", ru: "типичный для, характерный для", example: "Such behavior is typical of him." },
+  { en: "attitude towards", ru: "отношение к", example: "I have a positive attitude towards it." },
+  { en: "do harm to", ru: "наносить вред чему-либо", example: "Nevertheless, it does great harm to our health." },
+  { en: "lead to", ru: "приводить к (последствиям)", example: "As a result, it led to a quarrel." },
+  { en: "manage to", ru: "суметь, удаваться (с усилием)", example: "I finally managed to get this job." },
+  { en: "worthwhile", ru: "стоящий, заслуживающий усилий", example: "Clearly, learning languages is really worthwhile." },
+  { en: "illusion", ru: "иллюзия", example: "In fact, it's just an illusion." },
+  { en: "privilege", ru: "привилегия", example: "Education shouldn't be only a privilege for the rich." },
+  { en: "quarrel", ru: "ссора, перепалка", example: "The argument led to a serious quarrel." },
+  { en: "achievement", ru: "достижение", example: "Finishing the project on time was a great achievement." },
+  { en: "satisfactory", ru: "удовлетворительный", example: "The test results were quite satisfactory." },
+  { en: "unsuccessful", ru: "безуспешный, неудачный", example: "All his attempts to fix it were unsuccessful." },
+  
+  { en: "clarify", ru: "уточнять, прояснять", example: "Let me clarify one thing before we start." },
+  { en: "mention", ru: "упоминать", example: "I'd like to mention that we've already discussed it." },
+  // ===== Урок 228 =====
+  { en: "particularly", ru: "особенно, в частности", example: "I am particularly keen on learning English." },
+  { en: "plenty of", ru: "много, предостаточно", example: "Moreover, it takes plenty of time." },
+  { en: "to tell the truth", ru: "по правде говоря", example: "To tell the truth, I'm so happy about this result." },
+  { en: "quite a long story", ru: "довольно долгая история", example: "Well, it's quite a long story." },
+  { en: "have no doubt about", ru: "не сомневаться в чём-либо", example: "I have no doubt about it." },
+  { en: "definite", ru: "определённый, однозначный, точный", example: "I can't give you a definite answer right now." },
+  { en: "on a regular basis", ru: "на регулярной основе, регулярно", example: "It's extremely important to speak English on a regular basis." },
+  { en: "turn back time", ru: "повернуть время вспять", example: "Anyway, we can't turn back time." },
+  { en: "in any case", ru: "в любом случае", example: "In any case, we have to finish this work." },
+  { en: "at any rate", ru: "во всяком случае, по крайней мере", example: "At any rate, we can't turn back time." },
+  { en: "frankly speaking", ru: "откровенно говоря", example: "Frankly speaking, I'm not ready for it right now." },
+  { en: "to be frank", ru: "говоря откровенно, по правде говоря", example: "To be frank, it happened because of her." },
+  { en: "rather", ru: "довольно, весьма (перед прилагательным)", example: "Anyway, I find it rather difficult." },
+  { en: "no worries", ru: "не переживай, без проблем, не за что", example: "No worries, it happens all the time." },
+  { en: "perfectly", ru: "прекрасно, в полной мере (понимать/осознавать)", example: "I perfectly realize that we are responsible for it." },
+  { en: "worth doing", ru: "стоящий того, чтобы сделать", example: "I'd really like to say that it's worth doing." },
+  { en: "partly", ru: "частично, отчасти", example: "I partly agree with her." },
+  { en: "up to a point", ru: "до известной степени, до определённого предела", example: "I agree with you up to a point." },
+  { en: "up to a certain point", ru: "до определённого момента / предела", example: "We agree with her up to a certain point." },
+  { en: "to a certain extent", ru: "в определённой степени, до некоторой степени", example: "I want to say that I agree with you to a certain extent." },
+  { en: "to a certain degree", ru: "в определённой мере / степени", example: "I agree with it to a certain degree." },
+  { en: "addicted to", ru: "зависимый от чего-то, «подсевший» на", example: "I can say that I'm addicted to it." },
+  { en: "in addition to", ru: "в дополнение к, помимо (чего-либо)", example: "In addition to his salary, she has one more source of income." },
+  { en: "take place", ru: "происходить, иметь место", example: "I've never really thought about it, but I suppose it can take place." },
+  { en: "last but not least", ru: "последний по счёту, но не по важности", example: "Last but not least, we need to have more data to understand it better." },
+  { en: "can't bear", ru: "терпеть не могу, не выношу", example: "I can't bear doing something which I don't like." },
+  { en: "necessity", ru: "необходимость", example: "Frankly speaking, I often don't see the necessity of spending my time on it." },
+  { en: "convinced", ru: "убеждённый, уверенный", example: "I am absolutely convinced that it will be an unforgettable experience." },
+  { en: "come to the conclusion", ru: "прийти к выводу", example: "I come to the conclusion that this method really works." },
+  { en: "if you ask my opinion", ru: "если спросишь моё мнение, на мой взгляд", example: "If you ask my opinion, I think they did it on purpose." },
+  { en: "on purpose", ru: "нарочно, специально, умышленно", example: "I think they did it on purpose." },
+  { en: "lead a healthy lifestyle", ru: "вести здоровый образ жизни", example: "As far as I'm concerned, I prefer to lead a healthy lifestyle." },
+  // ===== Урок 229 =====
+  { en: "firstly", ru: "во-первых", example: "Firstly, I want to get a good education." },
+  { en: "secondly", ru: "во-вторых", example: "Secondly, I'd like to get some work experience." },
+  { en: "knowledgeable", ru: "осведомлённый, эрудированный, подкованный", example: "We get more knowledgeable when we read this kind of books." },
+  { en: "make a career", ru: "сделать / построить карьеру", example: "I think it's very important to make a career." },
+  { en: "if you want to hear my opinion", ru: "если хочешь услышать моё мнение", example: "If you want to hear my opinion, this profession is quite interesting." },
+  { en: "the thing is that", ru: "дело в том, что", example: "The thing is that it isn't so easy to do it." },
+  { en: "the fact is that", ru: "факт в том, что; дело в том, что", example: "The fact is that so many people live in poverty." },
+  { en: "as you know", ru: "как ты знаешь, как известно", example: "As you know, you can find an answer to almost any question online." },
+  { en: "as for me", ru: "что касается меня", example: "As for me, I use the internet almost every day." },
+  { en: "sensibly", ru: "разумно, здраво, рационально", example: "I like it when I use my time sensibly." },
+  { en: "let's sum it up", ru: "давайте подведём итог", example: "So let's sum it up." },
+  { en: "don't get me wrong", ru: "не пойми меня неправильно", example: "Don't get me wrong, it's just my personal opinion." },
+  { en: "unfairly", ru: "несправедливо", example: "I don't like it when I'm criticized unfairly." },
+  { en: "make a conclusion", ru: "сделать вывод", example: "So let me make a conclusion." },
+  { en: "firmly", ru: "твёрдо, непоколебимо", example: "I firmly believe that everyone can do it." },
+  { en: "laugh at", ru: "смеяться над (кем-то/чем-то)", example: "I don't like it when someone laughs at me." },
+  { en: "it goes without saying", ru: "само собой разумеется, бесспорно", example: "It goes without saying that practice is essential." },
+  { en: "ridiculous", ru: "нелепый, смехотворный, абсурдный", example: "On the other hand, it's absolutely ridiculous." },
+  { en: "keep fit", ru: "поддерживать хорошую физическую форму", example: "Personally, I think sport helps me keep fit." },
+  { en: "for instance", ru: "например", example: "For instance, it can bring you money, freedom, and new friends." },
+  { en: "influential", ru: "влиятельный", example: "It can bring you new friends and influential connections." },
+  { en: "whereas", ru: "в то время как, тогда как", example: "Good tests are extremely useful, whereas bad tests are completely useless." },
+  { en: "at the same time", ru: "в то же время", example: "At the same time, it isn't my dream job." },
+  { en: "with time", ru: "со временем", example: "I am absolutely sure that this profession will get more popular with time." },
+  { en: "flexible schedule", ru: "гибкий график", example: "In addition to it, working here you can have a flexible schedule." },
+  { en: "connected with", ru: "связанный с", example: "They like talking about something connected with politics or business." },
+  { en: "related to", ru: "связанный с, относящийся к", example: "I mostly read books related to my profession or my hobbies." },
+  { en: "make the right choice", ru: "сделать правильный выбор", example: "Actually, it isn't so easy to make the right choice." },
+  { en: "make the right decision", ru: "принять правильное решение", example: "Actually, it isn't so easy to make the right decision." },
+  { en: "part-time", ru: "неполный рабочий день, частичная занятость", example: "In addition to it, you can work part-time." },
+  { en: "full-time", ru: "полный рабочий день, полная занятость", example: "You have the opportunity to work full-time." },
+  { en: "poverty", ru: "бедность, нищета", example: "The fact is that so many people live in poverty." },
+  { en: "from my point of view", ru: "с моей точки зрения", example: "From my point of view, reading is a very interesting pastime." },
+  { en: "pastime", ru: "времяпрепровождение, досуг, хобби", example: "From my point of view, reading is a very interesting pastime." },
+  { en: "honestly speaking", ru: "честно говоря", example: "Honestly speaking, I don't think that it's really for me." },
+  { en: "as we all know", ru: "как мы все знаем", example: "As we all know, mistakes disappear with practice." },
+  { en: "move up the career ladder", ru: "подниматься по карьерной лестнице", example: "I'd like to move up the career ladder." },
+  { en: "save time", ru: "экономить время", example: "The first reason why I do it is that it saves my time." }
+];
+
+const GRAMMAR = [
+  { title: "Present Perfect vs Past Simple", rule: "Present Perfect (<code>have/has + V3</code>) — действие связано с настоящим, время не указано. Past Simple (<code>V2</code>) — завершённое действие в конкретный момент в прошлом. Слова-маркеры: <b>ever, never, just, already, yet, since, for</b> → Perfect; <b>yesterday, ago, last week, in 2010</b> → Past Simple.", examples: ["I have lost my keys. (не могу войти сейчас)", "I lost my keys yesterday. (конкретный момент)", "Have you ever been to London?", "She went to London in 2019."] },
+  { title: "Present Perfect Continuous", rule: "<code>have/has been + V-ing</code>. Подчёркивает длительность действия, которое началось в прошлом и продолжается (или только что закончилось, но виден результат). Акцент на процессе, а не результате.", examples: ["I have been learning English for three years.", "She has been working here since 2018.", "Why are your eyes red? — I've been cutting onions."] },
+  { title: "Past Perfect & Past Perfect Continuous", rule: "<code>had + V3</code> — действие завершилось до другого действия в прошлом. <code>had been + V-ing</code> — длительное действие, продолжавшееся до момента в прошлом.", examples: ["When I arrived, the film had already started.", "She had been waiting for two hours when he finally called.", "I realized I had forgotten my passport."] },
+  { title: "Способы выражения будущего", rule: "<b>will</b> — спонтанное решение, обещание, прогноз. <b>be going to</b> — запланированное намерение или прогноз по видимым признакам. <b>Present Continuous</b> — договорённость на конкретное время. <b>Present Simple</b> — расписание.", examples: ["I'll call you back. (сейчас решаю)", "We're going to move to Berlin next year. (план)", "I'm meeting Anna at 7. (договорено)", "The train leaves at 6 p.m. (расписание)"] },
+  { title: "Future Continuous & Future Perfect", rule: "<b>Future Continuous</b> (<code>will be + V-ing</code>) — действие в процессе в определённый момент в будущем. <b>Future Perfect</b> (<code>will have + V3</code>) — действие завершится к определённому моменту в будущем. <b>Future Perfect Continuous</b> (<code>will have been + V-ing</code>) — длительность к моменту.", examples: ["This time tomorrow I will be flying to Almaty.", "Don't call at 8 — I'll be having dinner.", "By next year, I will have graduated.", "By June, she will have been working here for five years."] },
+  { title: "Conditionals (0, 1, 2, 3)", rule: "<b>0</b> (общая истина): <code>If + Present, Present</code>. <b>1</b> (реальное будущее): <code>If + Present, will + V</code>. <b>2</b> (нереальное настоящее): <code>If + Past, would + V</code>. <b>3</b> (нереальное прошлое): <code>If + Past Perfect, would have + V3</code>.", examples: ["If you heat water, it boils. (0)", "If it rains, I will stay home. (1)", "If I had money, I would travel. (2)", "If I had known, I would have helped. (3)"] },
+  { title: "Mixed Conditionals", rule: "Смешанные условные: условие в прошлом, результат в настоящем (или наоборот). <code>If + Past Perfect, would + V</code> — прошлое условие, настоящий результат.", examples: ["If I had studied harder, I would be a doctor now.", "If I were taller, I would have played basketball."] },
+  { title: "Passive Voice", rule: "<code>be + V3</code>. Используем, когда действие важнее исполнителя. Времена сохраняются. Исполнитель вводится через <code>by</code>.", examples: ["The letter was written yesterday.", "The house is being renovated.", "This problem will be solved soon.", "The novel was written by Tolstoy."] },
+  { title: "Passive Reporting Structures", rule: "Безличные конструкции для новостей, фактов, общих мнений. <code>It is said/believed/expected/reported that ...</code> или <code>Subject + is said/believed + to + V / to have + V3</code> (если действие было раньше).", examples: ["He is believed to be living in London.", "It is expected that prices will rise.", "She is said to have left the country.", "The company is reported to be losing money."] },
+  { title: "Reported Speech", rule: "При переводе в косвенную речь сдвигаем времена на шаг назад (если глагол введения в прошлом): Present → Past, Past → Past Perfect, will → would. Местоимения и указатели времени меняются (now → then, today → that day).", examples: ["He said, \"I'm tired.\" → He said he was tired.", "She said, \"I'll help you.\" → She said she would help me.", "He asked, \"Where do you live?\" → He asked where I lived."] },
+  { title: "Modal verbs — deduction & speculation", rule: "<b>must</b> — уверенность (наверняка), <b>may/might</b> — вероятность, <b>can't</b> — уверенность в отрицании, <b>could</b> — прошлая вероятность. С перфектным инфинитивом (<code>modal + have + V3</code>) — предположение о прошлом.", examples: ["He must be tired. (наверняка)", "She might be at home.", "He can't be serious.", "She must have forgotten. (наверное, забыла)", "He might have missed the train."] },
+  { title: "Past Modals of Regret & Criticism", rule: "<code>should have + V3</code> — сожаление/упрёк о прошлом (следовало, но не сделал). <code>could have + V3</code> — была возможность. <code>needn't have + V3</code> — зря сделал (действие было ненужным). <code>might have + V3</code> — возможно было.", examples: ["You should have told me earlier.", "I could have helped, but you didn't ask.", "You needn't have hurried — we're early.", "She might have missed the train."] },
+  { title: "Subjunctive Mood & Unreal Past", rule: "Выражение нереального или желаемого. <code>It's (high) time + Past Simple</code> — пора бы что-то сделать. <code>I'd rather + Past Simple</code> — предпочтение о чужих действиях. <code>I'd rather + V</code> — о своих. После <code>wish</code> и <code>if only</code> — сдвиг на шаг назад.", examples: ["It's high time we started.", "It's about time you went to bed.", "I'd rather you didn't tell anyone.", "I'd rather stay home tonight."] },
+  { title: "Wish / If only", rule: "<b>wish + Past Simple</b> — сожаление о настоящем. <b>wish + Past Perfect</b> — сожаление о прошлом. <b>wish + would</b> — раздражение, желание изменений.", examples: ["I wish I had more time.", "I wish I had studied harder.", "I wish it would stop raining.", "If only I could fly!"] },
+  { title: "Relative clauses", rule: "Определительные придаточные: <b>who</b> (о людях), <b>which</b> (о вещах), <b>that</b> (универсально в defining), <b>whose</b> (принадлежность), <b>where</b> (место). Defining (без запятых, нельзя убрать) vs Non-defining (с запятыми, доп. информация, нельзя <b>that</b>).", examples: ["The man who called you is my brother.", "This is the book that everyone is talking about.", "My brother, who lives in Paris, is a chef.", "The house where I grew up was demolished."] },
+  { title: "Participle Clauses (причастные обороты)", rule: "Сжатие придаточных для более книжной и быстрой речи. <b>V-ing</b> — активное действие (одновременное или причинное). <b>V3</b> — пассивное. <b>Having + V3</b> — действие раньше главного. Подлежащее в обеих частях должно совпадать.", examples: ["Having finished the project, we went home.", "Walking down the street, I met an old friend.", "Built in 1920, the bridge is still strong.", "Not knowing what to say, she just smiled."] },
+  { title: "Cleft Sentences (расщеплённые предложения)", rule: "Выделение главной мысли. <b>It is/was ... that/who</b> — акцент на подлежащем или обстоятельстве. <b>What ... is/was</b> — акцент на объекте или действии.", examples: ["It was John who broke the window.", "It is the price that worries me most.", "What I really need is a break.", "What surprised me was his reaction."] },
+  { title: "Gerund vs Infinitive", rule: "После некоторых глаголов — только герундий (<code>enjoy, avoid, suggest, mind, look forward to</code>), после других — только инфинитив (<code>decide, hope, refuse, manage, promise</code>). У некоторых значение меняется: <code>stop doing</code> vs <code>stop to do</code>, <code>remember doing</code> vs <code>remember to do</code>.", examples: ["I enjoy reading.", "She decided to leave.", "He stopped smoking. (бросил)", "He stopped to smoke. (остановился, чтобы покурить)", "I remember locking the door. (помню, как закрыл)", "Remember to lock the door. (не забудь закрыть)"] },
+  { title: "Used to / would / be used to", rule: "<b>used to + V</b> — привычка в прошлом (не сейчас). <b>would + V</b> — повторяющиеся действия в прошлом (только с глаголами действия). <b>be used to + V-ing</b> — быть привычным к чему-то сейчас. <b>get used to</b> — привыкать.", examples: ["I used to smoke, but I quit.", "When we were kids, we would play outside all day.", "I'm used to getting up early.", "She's getting used to the new job."] },
+  { title: "Causative: have / get something done", rule: "<code>have/get + object + V3</code> — действие выполняется кем-то другим. <b>have</b> — более нейтрально, <b>get</b> — разговорно.", examples: ["I had my car repaired.", "She got her hair cut yesterday.", "We had the house painted."] },
+  { title: "Inversion", rule: "Инверсия (глагол перед подлежащим) после отрицательных/ограничительных наречий в начале предложения: <b>Never, Rarely, Seldom, Hardly, No sooner, Not only, Little</b>. Также в условных предложениях с <b>Should / Were / Had</b> (вместо if).", examples: ["Never have I seen such a thing.", "Not only did she sing, but she also danced.", "Hardly had I arrived when it started raining.", "Had I known, I would have come."] },
+  { title: "The ..., the ... (двойное сравнение)", rule: "Прямая зависимость: <code>The + comparative, the + comparative</code>. Чем ..., тем ... . Используется для описания параллельных процессов и закономерностей.", examples: ["The more you practice, the more confident you become.", "The sooner we start, the earlier we finish.", "The older I get, the less I care about it.", "The harder you work, the luckier you seem to get."] },
+  { title: "Linking words & discourse markers", rule: "<b>Addition</b>: moreover, furthermore, in addition. <b>Contrast</b>: however, nevertheless, whereas, on the other hand. <b>Cause</b>: due to, owing to, because of. <b>Result</b>: consequently, therefore, as a result. <b>Example</b>: for instance, such as. Используются для связности текста на B2+.", examples: ["The weather was bad; however, we went out.", "Due to the strike, all flights were cancelled.", "Furthermore, the study shows a clear trend.", "In contrast, older people tend to save more."] },
+  { title: "Articles: advanced", rule: "Неопределённый <b>a/an</b> — первое упоминание, профессия. Определённый <b>the</b> — уже упомянутое, уникальное, с превосходной степенью, с географическими названиями (реки, моря, океаны, горные цепи). Нулевой артикль — общие понятия, имена, страны (кроме the UK, the USA, the Netherlands).", examples: ["She is a teacher.", "The sun rises in the east.", "The Pacific Ocean is the largest.", "I love music. (в общем)", "The music at the party was terrible. (конкретная)"] },
+  { title: "Contrast & Concession (although / despite / however / on the contrary)", rule: "<b>although / even though + clause</b> (подлежащее + сказуемое) — «хотя». <b>despite / in spite of + noun / V-ing</b> — «несмотря на». <b>however / nevertheless</b> — «однако / тем не менее» (вводное слово с запятой). <b>on the contrary</b> — «наоборот» (опровержение, не путать с <b>on the other hand</b> — «с другой стороны»).", examples: ["Although it was raining, we went out.", "Despite feeling tired, he finished the work.", "It's expensive; nevertheless, it's worthwhile.", "It wasn't a success. On the contrary, it was a complete failure."] },
+  { title: "Adjectives + Prepositions + Gerund (keen on / fond of / typical of)", rule: "После устойчивых связок <code>прилагательное + предлог</code> глагол всегда ставится в форму герундия (<code>V-ing</code>), а не инфинитива: <b>keen on V-ing</b> (увлекаться), <b>fond of V-ing</b> (любить), <b>tired of V-ing</b> (устать от), <b>capable of V-ing</b> (быть способным на), <b>accustomed to V-ing</b> (привыкнуть к).", examples: ["He is keen on playing the guitar.", "She is fond of reading classic novels.", "I'm accustomed to waking up early.", "Such behavior is typical of teenagers."] },
+  { title: "I like it when... & тонкости предлогов/артиклей (Урок 229)", rule: "<b>1. I (don't) like it when + clause</b>: после глаголов <code>like / love / hate</code> перед придаточным с <code>when</code> обязательно ставится формальное местоимение <b>it</b>.<br><b>2. Experience (без артикля vs с артиклем)</b>: <code>work experience</code> (неисчисляемое) — стаж, навыки; <code>a great experience</code> (исчисляемое) — конкретный жизненный случай, впечатление.<br><b>3. Предлоги связи</b>: <code>connected with</code>, но <code>related to</code>.", examples: ["I like it when I use my time sensibly.", "I don't like it when I'm criticized unfairly.", "I'd like to get some work experience.", "Anyway, it was a great experience.", "I mostly read books related to my profession."] }
+];
+
+/* ============================================================
+   СОСТОЯНИЕ
+   ============================================================ */
+
+const STORAGE_KEY = 'b2_stages_v1';
+const OLD_KEY = 'b2_learned_v2';
+const DAY_MS = 86400000;
+
+const STAGE_INFO = {
+  1: 'Просмотрите все слова. «Знаю» → в «Знаю», «Не знаю» → в «Учу».',
+  2: 'Слова, которые вы отметили как «не знаю». Когда выучите — «Теперь знаю».',
+  3: 'Слова, которые вы знаете. Повторяйте, чтобы не забыть.'
+};
+
+let state = {
+  words: {},           // { "abandon": { status: 'learning'|'known', lastSeen } }
+  currentStage: 1,
+  stageLists: { 1: null, 2: null, 3: null },
+  stagePos: { 1: 0, 2: 0, 3: 0 },
+  stageCycle: { 1: 1, 2: 1, 3: 1 },
+  revealed: false,
+  wordFilter: 'all',
+  direction: 'en-ru',
+  autoplay: false
+};
+
+/* ---------- STORAGE ---------- */
+
+function loadWords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.words = parsed;
+        return;
+      }
+    }
+    const oldRaw = localStorage.getItem(OLD_KEY);
+    if (oldRaw) {
+      const old = JSON.parse(oldRaw);
+      state.words = {};
+      if (Array.isArray(old)) {
+        old.forEach(en => { state.words[en] = { status: 'known', lastSeen: 0 }; });
+      } else if (old && typeof old === 'object') {
+        for (const [en, data] of Object.entries(old)) {
+          state.words[en] = {
+            status: data.nextReview === null ? 'known' : 'learning',
+            lastSeen: data.lastSeen || 0
+          };
+        }
+      }
+      saveWords();
+    }
+  } catch (e) {
+    state.words = {};
+  }
+}
+
+function saveWords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.words));
+}
+
+/* ---------- EXPORT / IMPORT (WHATSAPP & FILE) ---------- */
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function encodeProgress() {
+  const compact = {};
+  for (const [en, data] of Object.entries(state.words)) {
+    if (!data || !data.status) continue;
+    compact[en] = [data.status === 'known' ? 1 : 0, Math.floor((data.lastSeen || 0) / 1000)];
+  }
+  const json = JSON.stringify(compact);
+  return 'B2SYNC:' + btoa(unescape(encodeURIComponent(json)));
+}
+
+function decodeProgress(raw) {
+  const text = raw.trim();
+  if (!text) throw new Error('Пусто');
+
+  if (text.startsWith('B2SYNC:')) {
+    const json = decodeURIComponent(escape(atob(text.slice(7).trim())));
+    const compact = JSON.parse(json);
+    const restored = {};
+    for (const [en, arr] of Object.entries(compact)) {
+      restored[en] = {
+        status: arr[0] === 1 ? 'known' : 'learning',
+        lastSeen: (arr[1] || 0) * 1000
+      };
+    }
+    return restored;
+  }
+
+  const parsed = JSON.parse(text);
+  if (parsed && typeof parsed === 'object') return parsed;
+  throw new Error('Неверный формат');
+}
+
+async function exportData() {
+  const syncCode = encodeProgress();
+
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(syncCode);
+    copied = true;
+  } catch (e) {}
+
+  const blob = new Blob([JSON.stringify(state.words, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const date = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `english-b2-progress-${date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast(copied ? 'Код скопирован для WhatsApp + файл скачан' : 'Файл скачан (код можно скопировать из него)');
+}
+
+function openImportModal() {
+  document.getElementById('importTextarea').value = '';
+  document.getElementById('importModal').classList.add('open');
+  setTimeout(() => document.getElementById('importTextarea').focus(), 50);
+}
+
+function closeImportModal() {
+  document.getElementById('importModal').classList.remove('open');
+}
+
+function handleFileImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('importTextarea').value = e.target.result;
+    applyImportedData();
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function applyImportedData() {
+  try {
+    const raw = document.getElementById('importTextarea').value;
+    const restored = decodeProgress(raw);
+    state.words = restored;
+    saveWords();
+    rebuildList(1);
+    rebuildList(2);
+    rebuildList(3);
+    state.revealed = false;
+    renderTrainer();
+    renderWords();
+    closeImportModal();
+    showToast(`Загружено слов: ${Object.keys(restored).length}`);
+  } catch (e) {
+    alert('Не удалось распознать данные. Убедись, что скопировал всю строку B2SYNC:... или выбрал правильный .json файл.');
+  }
+}
+
+/* ---------- HELPERS ---------- */
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function getPool(stage) {
+  if (stage === 1) return WORDS.slice();
+  if (stage === 2) return WORDS.filter(w => state.words[w.en]?.status === 'learning');
+  if (stage === 3) return WORDS.filter(w => state.words[w.en]?.status === 'known');
+  return [];
+}
+
+/* ---------- УМНЫЙ РАНДОМ ---------- */
+function smartShuffle(words) {
+  const now = Date.now();
+  const pool = words.map(w => {
+    const data = state.words[w.en];
+    const days = data && data.lastSeen ? (now - data.lastSeen) / DAY_MS : 999;
+    const stale = Math.min(days / 30, 1);
+    let weight;
+    if (!data) weight = 3;
+    else if (data.status === 'learning') weight = 3 + stale;
+    else weight = 1 + stale * 2;
+    weight *= 0.3 + Math.random() * 0.7;
+    return { w, weight };
+  });
+
+  const result = [];
+  while (pool.length) {
+    const total = pool.reduce((s, x) => s + x.weight, 0);
+    let r = Math.random() * total;
+    let idx = pool.length - 1;
+    for (let i = 0; i < pool.length; i++) {
+      r -= pool[i].weight;
+      if (r <= 0) { idx = i; break; }
+    }
+    result.push(pool[idx].w);
+    pool.splice(idx, 1);
+  }
+  return result;
+}
+
+function rebuildList(stage) {
+  state.stageLists[stage] = smartShuffle(getPool(stage));
+  state.stagePos[stage] = 0;
+}
+
+function getCurrentWord() {
+  const s = state.currentStage;
+  if (!state.stageLists[s]) rebuildList(s);
+  let list = state.stageLists[s];
+  let pos = state.stagePos[s];
+  if (pos >= list.length) {
+    if (list.length === 0) return null;
+    rebuildList(s);
+    list = state.stageLists[s];
+    state.stagePos[s] = 0;
+    state.stageCycle[s] = (state.stageCycle[s] || 1) + 1;
+    if (list.length === 0) return null;
+  }
+  return list[state.stagePos[s]] || null;
+}
+
+/* ---------- SPEECH ---------- */
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function speakCurrent() {
+  const w = getCurrentWord();
+  if (w) speak(w.en);
+}
+
+function toggleAutoplay(v) { state.autoplay = v; }
+
+/* ---------- CLOZE / HIGHLIGHT ---------- */
+
+function findWordInExample(example, word) {
+  if (!example || !word) return null;
+  const wordLower = word.toLowerCase();
+  const exLower = example.toLowerCase();
+
+  let idx = exLower.indexOf(wordLower);
+  if (idx !== -1) return { start: idx, end: idx + word.length };
+
+  const parts = wordLower.split(/\s+/).filter(w => w.length >= 3);
+  for (const part of parts) {
+    idx = exLower.indexOf(part);
+    if (idx !== -1) return { start: idx, end: idx + part.length };
+    const variants = [part + 's', part + 'es', part + 'ed', part + 'd', part + 'ing'];
+    for (const v of variants) {
+      idx = exLower.indexOf(v);
+      if (idx !== -1) return { start: idx, end: idx + v.length };
+    }
+  }
+  return null;
+}
+
+function maskWord(example, word) {
+  if (!example) return null;
+  const pos = findWordInExample(example, word);
+  if (!pos) return null;
+  return escapeHtml(example.slice(0, pos.start)) + '______' + escapeHtml(example.slice(pos.end));
+}
+
+function highlightWord(example, word) {
+  if (!example) return '';
+  const pos = findWordInExample(example, word);
+  if (!pos) return escapeHtml(example);
+  return escapeHtml(example.slice(0, pos.start)) +
+         '<mark>' + escapeHtml(example.slice(pos.start, pos.end)) + '</mark>' +
+         escapeHtml(example.slice(pos.end));
+}
+
+/* ---------- TRAINER ---------- */
+
+function updateStageCounts() {
+  const learning = WORDS.filter(w => state.words[w.en]?.status === 'learning').length;
+  const known = WORDS.filter(w => state.words[w.en]?.status === 'known').length;
+  document.getElementById('stageCount1').textContent = WORDS.length;
+  document.getElementById('stageCount2').textContent = learning;
+  document.getElementById('stageCount3').textContent = known;
+}
+
+function renderTrainer() {
+  updateStageCounts();
+
+  const card = document.getElementById('trainerCard');
+  const controls = document.getElementById('trainerControls');
+  const info = document.getElementById('stageInfo');
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  const pct = document.getElementById('progressPct');
+
+  info.textContent = STAGE_INFO[state.currentStage];
+
+  const list = state.stageLists[state.currentStage] || [];
+  const pos = state.stagePos[state.currentStage];
+  const total = list.length;
+  const done = Math.min(pos, total);
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  fill.style.width = percent + '%';
+  pct.textContent = percent + '%';
+
+  const w = getCurrentWord();
+
+  if (!w) {
+    card.classList.add('no-click');
+    card.onclick = null;
+    controls.innerHTML = '';
+    text.textContent = '—';
+    fill.style.width = '0%';
+    pct.textContent = '0%';
+
+    let title, msg;
+    if (state.currentStage === 2) {
+      title = 'Всё выучено';
+      msg = 'В этом этапе пока пусто. Отмечайте слова как «не знаю» в разделе «Все», чтобы они сюда попали.';
+    } else if (state.currentStage === 3) {
+      title = 'Пока пусто';
+      msg = 'Отмечайте слова как «знаю» — они появятся здесь для повторения.';
+    } else {
+      title = 'Пусто';
+      msg = 'Список слов пуст.';
+    }
+    card.innerHTML = `<div class="done-msg"><h2>${title}</h2><p>${msg}</p></div>`;
+    return;
+  }
+
+  text.textContent = (done + 1) + ' / ' + total;
+
+  card.classList.toggle('no-click', state.revealed);
+  const frontIsEn = state.direction === 'en-ru';
+  const frontText = frontIsEn ? w.en : w.ru;
+
+  if (!state.revealed) {
+    const cloze = maskWord(w.example, w.en);
+    let html = `<div class="card-word-row">
+      <span class="card-word">${escapeHtml(frontText)}</span>
+      ${frontIsEn ? `<button class="speak-btn" onclick="event.stopPropagation(); speakCurrent()" title="Озвучить">${SPEAKER_SVG}</button>` : ''}
+    </div>`;
+    if (cloze) html += `<div class="card-example">${cloze}</div>`;
+    html += `<div class="reveal-hint">Нажмите, чтобы увидеть ${frontIsEn ? 'перевод' : 'ответ'}</div>`;
+    card.innerHTML = html;
+    card.onclick = reveal;
+    controls.innerHTML = `<button class="btn btn-primary" onclick="reveal()">Показать</button>`;
+  } else {
+    const example = highlightWord(w.example, w.en);
+    card.innerHTML = `
+      <div class="card-word-row">
+        <span class="card-word">${escapeHtml(w.en)}</span>
+        <button class="speak-btn" onclick="event.stopPropagation(); speakCurrent()" title="Озвучить">${SPEAKER_SVG}</button>
+      </div>
+      <div class="card-translation">${escapeHtml(w.ru)}</div>
+      ${example ? `<div class="card-example">${example}</div>` : ''}
+    `;
+    card.onclick = null;
+
+    const s = state.currentStage;
+    if (s === 1) {
+      controls.innerHTML = `
+        <button class="btn" onclick="markLearning()">Не знаю</button>
+        <button class="btn btn-primary" onclick="markKnown()">Знаю</button>
+      `;
+    } else if (s === 2) {
+      controls.innerHTML = `
+        <button class="btn" onclick="markLearning()">Ещё не знаю</button>
+        <button class="btn btn-primary" onclick="markKnown()">Теперь знаю</button>
+      `;
+    } else {
+      controls.innerHTML = `
+        <button class="btn" onclick="markLearning()">Забыл</button>
+        <button class="btn btn-primary" onclick="markKnown()">Знаю</button>
+      `;
+    }
+  }
+}
+
+function reveal() {
+  if (!getCurrentWord() || state.revealed) return;
+  state.revealed = true;
+  if (state.autoplay && getCurrentWord()) speak(getCurrentWord().en);
+  renderTrainer();
+}
+
+function markKnown() {
+  const w = getCurrentWord();
+  if (!w) return;
+  const s = state.currentStage;
+  if (!state.words[w.en]) state.words[w.en] = {};
+  state.words[w.en].status = 'known';
+  state.words[w.en].lastSeen = Date.now();
+  saveWords();
+
+  if (s === 2) {
+    state.stageLists[s].splice(state.stagePos[s], 1);
+  } else {
+    state.stagePos[s]++;
+  }
+  state.revealed = false;
+  renderTrainer();
+}
+
+function markLearning() {
+  const w = getCurrentWord();
+  if (!w) return;
+  const s = state.currentStage;
+  if (!state.words[w.en]) state.words[w.en] = {};
+  state.words[w.en].status = 'learning';
+  state.words[w.en].lastSeen = Date.now();
+  saveWords();
+
+  if (s === 3) {
+    state.stageLists[s].splice(state.stagePos[s], 1);
+  } else {
+    state.stagePos[s]++;
+  }
+  state.revealed = false;
+  renderTrainer();
+}
+
+function switchStage(stage) {
+  state.currentStage = stage;
+  state.revealed = false;
+  document.querySelectorAll('.stage-tab').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.stage, 10) === stage);
+  });
+
+  const pool = getPool(stage);
+  const list = state.stageLists[stage];
+  if (!list || list.length !== pool.length) {
+    rebuildList(stage);
+  } else {
+    const poolSet = new Set(pool.map(w => w.en));
+    if (!list.every(w => poolSet.has(w.en))) rebuildList(stage);
+  }
+  renderTrainer();
+}
+
+function resetProgress() {
+  if (!confirm('Сбросить весь прогресс? Все слова вернутся в статус «новое».')) return;
+  state.words = {};
+  saveWords();
+  state.stageLists = { 1: null, 2: null, 3: null };
+  state.stagePos = { 1: 0, 2: 0, 3: 0 };
+  state.stageCycle = { 1: 1, 2: 1, 3: 1 };
+  state.revealed = false;
+  rebuildList(1);
+  rebuildList(2);
+  rebuildList(3);
+  renderTrainer();
+  renderWords();
+}
+
+function setDirection(dir) {
+  state.direction = dir;
+  document.querySelectorAll('.dir-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
+  renderTrainer();
+}
+
+/* ---------- WORDS ---------- */
+
+function setFilter(f, btn) {
+  state.wordFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderWords();
+}
+
+function renderWords() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filter = state.wordFilter;
+  const list = document.getElementById('wordList');
+
+  const items = WORDS.filter(w => {
+    const data = state.words[w.en];
+    const status = data ? data.status : 'new';
+    if (filter !== 'all' && filter !== status) return false;
+    if (!q) return true;
+    return w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q);
+  });
+
+  if (items.length === 0) {
+    list.innerHTML = '<div class="empty">Ничего не найдено</div>';
+    return;
+  }
+
+  list.innerHTML = items.map(w => {
+    const data = state.words[w.en];
+    const cls = data ? data.status : '';
+    return `<div class="word-row" data-en="${escapeHtml(w.en)}">
+      <div class="word-status ${cls}"></div>
+      <div class="word-en">${escapeHtml(w.en)}</div>
+      <div class="word-ru">${escapeHtml(w.ru)}</div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('.word-row').forEach(row => {
+    row.onclick = () => cycleWordStatus(row.dataset.en);
+  });
+}
+
+function cycleWordStatus(en) {
+  const data = state.words[en];
+  if (!data) {
+    state.words[en] = { status: 'learning', lastSeen: Date.now() };
+  } else if (data.status === 'learning') {
+    data.status = 'known';
+    data.lastSeen = Date.now();
+  } else if (data.status === 'known') {
+    delete state.words[en];
+  }
+  saveWords();
+  renderWords();
+  updateStageCounts();
+  if (document.getElementById('view-trainer').classList.contains('active')) {
+    renderTrainer();
+  }
+}
+
+/* ---------- GRAMMAR ---------- */
+
+function renderGrammar() {
+  const container = document.getElementById('grammarList');
+  container.innerHTML = GRAMMAR.map((g, i) => `
+    <div class="grammar-item" data-i="${i}">
+      <div class="grammar-head">
+        <div class="grammar-title">${escapeHtml(g.title)}</div>
+        <div class="grammar-toggle">+</div>
+      </div>
+      <div class="grammar-body">
+        <div class="grammar-rule">${g.rule}</div>
+        <ul class="grammar-examples">
+          ${g.examples.map(e => `<li>${escapeHtml(e)}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('.grammar-head').forEach(h => {
+    h.onclick = () => h.parentElement.classList.toggle('open');
+  });
+}
+
+/* ---------- TABS ---------- */
+
+function activateTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+
+  if (name === 'trainer') {
+    renderTrainer();
+  } else if (name === 'words') {
+    renderWords();
+  }
+}
+
+/* ---------- KEYBOARD ---------- */
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('view-trainer').classList.contains('active')) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    if (!state.revealed) reveal();
+    else markKnown();
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === '2') {
+    if (state.revealed) { e.preventDefault(); markKnown(); }
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === '1') {
+    if (state.revealed) { e.preventDefault(); markLearning(); }
+    return;
+  }
+  if (e.key.toLowerCase() === 's') {
+    speakCurrent();
+  }
+});
+
+/* ---------- INIT ---------- */
+
+const SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+
+function init() {
+  loadWords();
+  rebuildList(1);
+  rebuildList(2);
+  rebuildList(3);
+  renderTrainer();
+  renderWords();
+  renderGrammar();
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => activateTab(tab.dataset.view);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
