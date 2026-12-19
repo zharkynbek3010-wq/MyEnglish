@@ -804,7 +804,51 @@ const WORDS = [
   { en: "pose a serious threat to", ru: "представлять серьёзную угрозу для", example: "Ecologists often say that global warming poses a serious threat to the environment." },
   { en: "ecologist", ru: "эколог", example: "Ecologists often say that global warming poses a serious threat to the environment." },
   { en: "for a while", ru: "некоторое время, ненадолго", example: "My idea is that I could live there for a while." },
-  { en: "nearest aims", ru: "ближайшие цели", example: "One of my nearest aims is to get this sum of money." }
+  { en: "nearest aims", ru: "ближайшие цели", example: "One of my nearest aims is to get this sum of money." },
+  // ===== Урок 232 =====
+  { en: "how about / what about", ru: "как насчёт (того, чтобы)...?", example: "How about going to the restaurant?" },
+  { en: "no more than just an excuse", ru: "не более чем просто отговорка", example: "It's no more than just an excuse." },
+  { en: "congratulate on", ru: "поздравить с", example: "I'd like to congratulate you on passing the exam." },
+  { en: "unexpected", ru: "неожиданный", example: "There were very difficult and unexpected questions." },
+  { en: "for sure", ru: "наверняка, точно", example: "I can't say it for sure." },
+  { en: "close our eyes on", ru: "закрывать глаза на (проблему)", example: "We can't close our eyes on this problem." },
+  { en: "as a rule", ru: "как правило", example: "As a rule, I go jogging twice a week." },
+  { en: "feel free to", ru: "не стесняйся, смело (делай)", example: "Feel free to contact me anytime." },
+  { en: "it's up to you", ru: "это решать тебе, на твоё усмотрение", example: "I can say that it's up to you." },
+  { en: "definitely", ru: "определённо, безусловно", example: "Definitely, this book is worth reading." },
+  { en: "fortunately", ru: "к счастью", example: "Fortunately, I have a good job." },
+  { en: "change the subject", ru: "сменить тему", example: "How about changing the subject?" },
+  { en: "basically", ru: "в принципе, по сути, в основном", example: "Basically, you're right." },
+  { en: "in theory / in practice", ru: "в теории / на практике", example: "It works only in theory, but not in practice." },
+  { en: "worth our attention", ru: "заслуживает нашего внимания", example: "This problem is worth our attention first of all." },
+  { en: "do the shopping", ru: "делать покупки (по списку/продукты)", example: "How about doing the shopping?" },
+  { en: "the same age", ru: "одного возраста, ровесники", example: "So we are almost the same age." },
+  { en: "can't imagine my life without", ru: "не могу представить свою жизнь без", example: "I have to add that I can't imagine my life without it." },
+  { en: "people with disabilities", ru: "люди с ограниченными возможностями", example: "I also think that people with disabilities need our protection." },
+  { en: "from time to time", ru: "время от времени", example: "She doesn't mind listening to it from time to time." },
+  { en: "judge by appearance", ru: "судить по внешности", example: "People often judge by appearance." },
+  { en: "appearances can be deceptive", ru: "внешность бывает обманчива", example: "As we all know, appearances can be deceptive." },
+  { en: "well-paid job", ru: "высокооплачиваемая работа", example: "He needs to find a more well-paid job." },
+  { en: "by the way", ru: "кстати", example: "By the way, it's a very powerful marketing tool." },
+  { en: "if you don't mind", ru: "если ты не против", example: "If you don't mind, let's drop the subject." },
+  { en: "drop the subject", ru: "закрыть / оставить тему", example: "Let's drop the subject." },
+  { en: "unemployment", ru: "безработица", example: "Unemployment is a real problem for lots of people." },
+  { en: "controversial issue", ru: "спорный вопрос", example: "Basically, it's a very controversial issue." },
+  { en: "in many ways", ru: "во многих отношениях", example: "This country is amazing in many ways." },
+  { en: "probability", ru: "вероятность", example: "They say that there is some probability that it will happen." },
+  { en: "fascinating", ru: "увлекательный, завораживающий", example: "In my opinion, it's an absolutely fascinating idea." },
+  { en: "believe it or not", ru: "хочешь верь, хочешь нет", example: "Believe it or not, it takes plenty of time." },
+  { en: "suit (someone)", ru: "подходить, устраивать", example: "Basically, this answer suits me." },
+  { en: "fit perfectly", ru: "сидеть идеально, быть впору", example: "Basically, these clothes fit me perfectly." },
+  { en: "look after", ru: "заботиться о, следить за", example: "It's very important to look after our health." },
+  { en: "grateful to ... for", ru: "благодарный (кому-то) за", example: "I'm grateful to you for your help." },
+  { en: "worth seeing", ru: "стоит посмотреть (кино/достопримечательность)", example: "I really think that this movie is worth seeing." },
+  { en: "in the family circle", ru: "в семейном кругу", example: "We usually celebrate it in the family circle." },
+  { en: "irritate", ru: "раздражать", example: "Lots of advertising really irritates me." },
+  { en: "irritating", ru: "раздражающий", example: "From my point of view, lots of advertising is really irritating." },
+  { en: "outdoors", ru: "на открытом воздухе, на улице", example: "I prefer to spend my time outdoors if the weather is fine." },
+  { en: "it's just a matter of time", ru: "это лишь вопрос времени", example: "As I've already said, it's just a matter of time." },
+  { en: "pretty well", ru: "довольно хорошо, неплохо", example: "I can swim pretty well." }
 ];
 
 const GRAMMAR = [
@@ -836,7 +880,8 @@ const GRAMMAR = [
   { title: "Adjectives + Prepositions + Gerund (keen on / fond of / typical of)", rule: "После устойчивых связок <code>прилагательное + предлог</code> глагол всегда ставится в форму герундия (<code>V-ing</code>), а не инфинитива: <b>keen on V-ing</b> (увлекаться), <b>fond of V-ing</b> (любить), <b>tired of V-ing</b> (устать от), <b>capable of V-ing</b> (быть способным на), <b>accustomed to V-ing</b> (привыкнуть к).", examples: ["He is keen on playing the guitar.", "She is fond of reading classic novels.", "I'm accustomed to waking up early.", "Such behavior is typical of teenagers."] },
   { title: "I like it when... & тонкости предлогов/артиклей (Урок 229)", rule: "<b>1. I (don't) like it when + clause</b>: после глаголов <code>like / love / hate</code> перед придаточным с <code>when</code> обязательно ставится формальное местоимение <b>it</b>.<br><b>2. Experience (без артикля vs с артиклем)</b>: <code>work experience</code> (неисчисляемое) — стаж, навыки; <code>a great experience</code> (исчисляемое) — конкретный жизненный случай, впечатление.<br><b>3. Предлоги связи</b>: <code>connected with</code>, но <code>related to</code>.", examples: ["I like it when I use my time sensibly.", "I don't like it when I'm criticized unfairly.", "I'd like to get some work experience.", "Anyway, it was a great experience.", "I mostly read books related to my profession."] },
   { title: "Unless, Lack vs Lack of & Have + left (Урок 230)", rule: "<b>1. Unless (= if ... not)</b>: после <code>unless</code> глагол всегда в утвердительной форме — двойное отрицание запрещено.<br><b>2. Lack</b>: глагол без предлога (<code>lacks experience</code>), но существительное с <b>of</b> (<code>a lack of experience</code>).<br><b>3. Have + объект + left</b>: «у меня осталось...». Без артикля <code>little time left</code> — почти не осталось.<br><b>4. Appearance vs Invention</b>: <code>appearance of the internet</code> (появление как явление) vs <code>invention of the internet</code> (изобретение как технология).", examples: ["Using the internet isn't bad unless you get addicted to it.", "He lacks experience. / He has a lack of experience.", "I have little time left for my studies.", "A lot has changed with the appearance of the internet."] },
-  { title: "Pose a threat, Effect ON, A great deal of & Start with V-ing (Урок 231)", rule: "<b>1. Pose a threat to</b>: «представлять угрозу для» — используется глагол <code>pose</code> + артикль <b>a</b> (не <i>represent</i>).<br><b>2. Have an effect ON</b>: влияние/эффект всегда с предлогом <b>on</b> (<code>have a positive effect on health</code>).<br><b>3. A great deal of</b>: только с неисчисляемыми (<code>a great deal of money / time</code>).<br><b>4. Start with + V-ing</b>: после <code>start with</code> всегда ставится герундий (<code>start with improving my grammar</code>).", examples: ["Global warming poses a serious threat to our planet.", "Healthy nutrition has a positive effect on your overall health.", "It costs a great deal of money.", "I suppose I need to start with improving my speaking skills."] }
+  { title: "Pose a threat, Effect ON, A great deal of & Start with V-ing (Урок 231)", rule: "<b>1. Pose a threat to</b>: «представлять угрозу для» — используется глагол <code>pose</code> + артикль <b>a</b> (не <i>represent</i>).<br><b>2. Have an effect ON</b>: влияние/эффект всегда с предлогом <b>on</b> (<code>have a positive effect on health</code>).<br><b>3. A great deal of</b>: только с неисчисляемыми (<code>a great deal of money / time</code>).<br><b>4. Start with + V-ing</b>: после <code>start with</code> всегда ставится герундий (<code>start with improving my grammar</code>).", examples: ["Global warming poses a serious threat to our planet.", "Healthy nutrition has a positive effect on your overall health.", "It costs a great deal of money.", "I suppose I need to start with improving my speaking skills."] },
+  { title: "How about, Worth + V-ing, Congratulate ON & Work FOR (Урок 232)", rule: "<b>1. How about / What about + V-ing</b>: предложение действия (<code>How about changing the subject?</code>).<br><b>2. Be worth + V-ing / noun</b>: «стоит того, чтобы сделать» (<code>worth reading / visiting / seeing</code>; для кино и мест — <code>seeing</code>, а не <code>watching</code>).<br><b>3. Congratulate on + V-ing</b>: всегда предлог <b>on</b> (не <i>with</i>).<br><b>4. Work FOR a company</b>: работать «в» компании передаётся через <b>for</b>.", examples: ["What about going to the restaurant?", "This movie is worth seeing.", "I'd like to congratulate you on passing the exam.", "I've been working for this company for five years."] }
 ];
 
 /* ============================================================
