@@ -340,6 +340,304 @@ kbd {
   .stage-title { font-size: 13px; }
   .btn { padding: 11px 18px; font-size: 14px; }
 }
+
+/* ===== METHODS ===== */
+.methods-nav {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  justify-content: center; max-width: 720px; margin: 0 auto 14px;
+}
+.method-pill {
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  padding: 8px 14px; border-radius: 100px;
+  border: 1px solid var(--border); background: white;
+  color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+}
+.method-pill:hover { border-color: var(--text-muted); color: var(--text); }
+.method-pill.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.method-filters {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  justify-content: center; align-items: center;
+  max-width: 720px; margin: 0 auto 18px;
+}
+.mini-select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: white; border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; outline: none; cursor: pointer;
+}
+.focus-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1d1d1f; color: white; font-size: 12px;
+  padding: 5px 12px; border-radius: 100px;
+}
+.focus-badge button {
+  background: none; border: none; color: white;
+  cursor: pointer; font-size: 14px; line-height: 1; opacity: 0.8;
+}
+.method-box {
+  background: white; border-radius: 18px; padding: 32px 28px;
+  max-width: 680px; margin: 0 auto; box-shadow: var(--shadow);
+}
+.method-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--text-muted); margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
+}
+.method-tag {
+  background: var(--bg-soft); color: var(--text-muted);
+  padding: 3px 10px; border-radius: 100px; font-weight: 500;
+}
+.method-prompt {
+  font-size: 20px; font-weight: 500; line-height: 1.5;
+  margin-bottom: 10px; text-align: center;
+}
+.method-prompt .blank {
+  display: inline-block; min-width: 84px; padding: 0 8px;
+  border-bottom: 2px solid var(--accent); font-weight: 600; color: var(--accent);
+}
+.method-sub {
+  font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 22px;
+}
+.options-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+}
+.opt-btn {
+  font-family: inherit; font-size: 15px; font-weight: 500;
+  padding: 14px 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: white; color: var(--text);
+  cursor: pointer; transition: all 0.15s; text-align: center; word-break: break-word;
+}
+.opt-btn:hover:not(:disabled) { background: var(--bg-soft); border-color: var(--text-muted); }
+.opt-btn.correct { background: #e9f9ee; border-color: var(--green); color: #166534; }
+.opt-btn.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.opt-btn:disabled { cursor: default; }
+
+.feedback-box {
+  background: var(--bg-soft); border-radius: 12px; padding: 14px 16px;
+  font-size: 14px; line-height: 1.55; margin-bottom: 16px;
+}
+.feedback-box.ok { background: #e9f9ee; color: #14532d; }
+.feedback-box.err { background: #fef2f2; color: #7f1d1d; }
+
+.scramble-zone {
+  min-height: 62px; padding: 12px; border-radius: 12px;
+  border: 1.5px dashed var(--border); background: #fafafa;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-bottom: 16px;
+}
+.token-bank {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px;
+}
+.token-chip {
+  font-family: inherit; font-size: 15px; font-weight: 500;
+  padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: white; color: var(--text);
+  cursor: pointer; transition: all 0.12s; user-select: none;
+}
+.token-chip:hover { border-color: var(--accent); }
+.token-chip.placed { background: var(--accent); color: white; border-color: var(--accent); }
+.token-chip.used { opacity: 0.25; pointer-events: none; }
+
+.audio-input, .synth-textarea {
+  width: 100%; padding: 13px 16px; border-radius: 12px;
+  border: 1px solid var(--border); font-family: inherit; font-size: 15px;
+  outline: none; margin-bottom: 12px; background: white; color: var(--text);
+}
+.audio-input:focus, .synth-textarea:focus { border-color: var(--accent); }
+.synth-textarea { min-height: 88px; resize: vertical; }
+
+.method-actions {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px;
+}
+.blitz-bar {
+  height: 6px; background: var(--border-soft); border-radius: 100px;
+  overflow: hidden; margin-bottom: 18px;
+}
+.blitz-fill { height: 100%; background: var(--orange); transition: width 0.2s linear; }
+.notes-list { margin-top: 20px; border-top: 1px solid var(--border-soft); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.note-item { background: var(--bg-soft); border-radius: 10px; padding: 10px 14px; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.note-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.grammar-practice-row { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===== DAILY PLAN ===== */
+.daily-banner {
+  max-width: 640px; margin: 0 auto 16px;
+  background: white; border-radius: 14px; padding: 12px 16px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.daily-banner-left {
+  display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;
+}
+.daily-streak-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg-soft); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  padding: 5px 10px; border-radius: 100px; white-space: nowrap;
+}
+.daily-streak-pill.active { background: #fff4e5; color: #b45309; }
+.daily-banner-text {
+  display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1;
+}
+.daily-banner-title {
+  font-size: 13px; font-weight: 500; color: var(--text);
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.daily-banner-title span:last-child { color: var(--text-muted); font-weight: 400; }
+.daily-mini-bar {
+  height: 4px; background: var(--border-soft); border-radius: 100px; overflow: hidden;
+}
+.daily-mini-fill {
+  height: 100%; background: var(--accent); border-radius: 100px; transition: width 0.25s;
+}
+.daily-mini-fill.done { background: var(--green); }
+
+.daily-dash {
+  background: white; border-radius: 18px; padding: 20px 22px;
+  max-width: 680px; margin: 0 auto 14px; box-shadow: var(--shadow);
+}
+.daily-dash-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.daily-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.daily-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.daily-sub-meta { font-size: 12px; color: var(--text-muted); }
+.daily-week {
+  display: flex; align-items: center; gap: 6px;
+}
+.day-dot {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--bg-soft); color: var(--text-muted);
+  font-size: 11px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid transparent;
+}
+.day-dot.today { border-color: var(--accent); color: var(--text); font-weight: 600; }
+.day-dot.done { background: #e9f9ee; color: #166534; border-color: var(--green); font-weight: 600; }
+
+.daily-progress-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--text-muted); margin-bottom: 6px;
+}
+.daily-progress-bar {
+  height: 6px; background: var(--border-soft); border-radius: 100px;
+  overflow: hidden; margin-bottom: 14px;
+}
+.daily-progress-fill {
+  height: 100%; background: var(--accent); border-radius: 100px; transition: width 0.3s;
+}
+.daily-progress-fill.done { background: var(--green); }
+
+.daily-grammar-bar {
+  background: var(--bg-soft); border-radius: 12px; padding: 10px 14px;
+  margin-bottom: 14px; font-size: 13px;
+}
+.daily-grammar-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.daily-grammar-label {
+  font-weight: 500; color: var(--text); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.daily-grammar-label span { color: var(--text-muted); font-weight: 400; }
+.daily-grammar-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.daily-grammar-rule {
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft);
+  font-size: 13px; line-height: 1.55; color: var(--text);
+}
+.daily-grammar-rule code {
+  background: white; padding: 1px 5px; border-radius: 4px;
+  font-size: 12px; font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+.daily-stepper {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+}
+.daily-step-pill {
+  font-family: inherit; border: 1px solid var(--border-soft);
+  background: var(--bg-soft); color: var(--text-muted);
+  border-radius: 10px; padding: 8px 6px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: all 0.15s; text-align: center;
+}
+.daily-step-pill:hover { border-color: var(--border); color: var(--text); }
+.daily-step-pill.active {
+  background: var(--accent); color: white; border-color: var(--accent);
+}
+.daily-step-pill.done {
+  background: #e9f9ee; color: #166534; border-color: #bbf7d0;
+}
+.daily-step-pill.done.active {
+  background: #166534; color: white; border-color: #166534;
+}
+.daily-step-name { font-size: 12px; font-weight: 500; line-height: 1.2; }
+.daily-step-cnt { font-size: 11px; opacity: 0.8; }
+
+.daily-card-prompt {
+  text-align: center; padding: 18px 8px 10px;
+}
+.daily-card-word {
+  font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+}
+.daily-card-tr {
+  font-size: 19px; color: var(--text-muted); margin-top: 8px;
+}
+.daily-card-ex {
+  font-size: 14px; color: var(--text-muted); font-style: italic;
+  margin-top: 14px; line-height: 1.5;
+}
+.daily-card-ex mark {
+  background: transparent; color: var(--text); font-weight: 600; font-style: normal;
+  text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px;
+}
+.daily-dir-badge {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--text-muted); background: var(--bg-soft);
+  padding: 2px 8px; border-radius: 100px;
+}
+
+.mic-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: white; color: var(--text);
+  cursor: pointer; transition: all 0.15s;
+}
+.mic-btn:hover { background: var(--bg-soft); }
+.mic-btn.recording {
+  background: #fef2f2; border-color: #ef4444; color: #b91c1c;
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.28); }
+  50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+}
+.daily-done-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin: 18px 0 20px;
+}
+.daily-stat-box {
+  background: var(--bg-soft); border-radius: 12px; padding: 12px 10px; text-align: center;
+}
+.daily-stat-val { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.daily-stat-lbl { font-size: 12px; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .tab { padding: 6px 10px; font-size: 13px; }
+  .options-grid { grid-template-columns: 1fr; }
+  .method-box { padding: 22px 16px; }
+  .method-prompt { font-size: 17px; }
+  .daily-dash { padding: 16px 14px; }
+  .daily-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .daily-step-pill { padding: 7px 3px; }
+  .daily-step-name { font-size: 10.5px; }
+  .daily-step-cnt { font-size: 10px; }
+  .daily-banner { padding: 10px 12px; }
+  .daily-done-summary { grid-template-columns: 1fr; gap: 8px; }
+  .daily-grammar-head { flex-wrap: wrap; }
+  .daily-grammar-label { white-space: normal; }
+  .day-dot { width: 24px; height: 24px; font-size: 10px; }
+}
 </style>
 </head>
 <body>
@@ -349,6 +647,7 @@ kbd {
     <div class="brand">English B2</div>
     <div class="tabs">
       <button class="tab active" data-view="trainer">Тренажёр</button>
+      <button class="tab" data-view="methods">Методы</button>
       <button class="tab" data-view="words">Слова</button>
       <button class="tab" data-view="grammar">Грамматика</button>
     </div>
@@ -358,6 +657,8 @@ kbd {
 <div class="main">
 
   <div id="view-trainer" class="view active">
+    <div id="dailyBanner" class="daily-banner"></div>
+
     <div class="trainer-toolbar">
       <div class="direction-toggle">
         <button class="dir-btn active" data-dir="en-ru" onclick="setDirection('en-ru')">EN → RU</button>
@@ -405,6 +706,20 @@ kbd {
     </div>
   </div>
 
+  <div id="view-methods" class="view">
+    <div class="methods-nav">
+      <button class="method-pill active" data-method="daily" onclick="switchMethod('daily')">План дня</button>
+      <button class="method-pill" data-method="cloze" onclick="switchMethod('cloze')">Пропуски</button>
+      <button class="method-pill" data-method="scramble" onclick="switchMethod('scramble')">Сборка фразы</button>
+      <button class="method-pill" data-method="traps" onclick="switchMethod('traps')">Ловушки B2</button>
+      <button class="method-pill" data-method="audio" onclick="switchMethod('audio')">На слух</button>
+      <button class="method-pill" data-method="blitz" onclick="switchMethod('blitz')">Блиц 60с</button>
+      <button class="method-pill" data-method="synthesis" onclick="switchMethod('synthesis')">Синтез (Вывод)</button>
+    </div>
+    <div class="method-filters" id="methodFilters"></div>
+    <div id="methodStage"></div>
+  </div>
+
   <div id="view-words" class="view">
     <div class="toolbar">
       <input type="text" class="search-input" id="searchInput" placeholder="Поиск по слову или переводу..." oninput="renderWords()">
@@ -427,7 +742,7 @@ kbd {
 <div class="modal-backdrop" id="importModal" onclick="if(event.target===this) closeImportModal()">
   <div class="modal-box">
     <h3>Вставить данные прогресса</h3>
-    <p>Вставь сюда строку из WhatsApp или выбери сохранённый .json файл.</p>
+    <p>Вставь сюда строку B2SYNC:... из WhatsApp или выбери сохранённый .json файл (поддерживаются новые и старые резервные копии).</p>
     <textarea class="modal-textarea" id="importTextarea" placeholder="Вставь код прогресса сюда..."></textarea>
     <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="handleFileImport(event)">
     <div class="modal-actions">
@@ -935,7 +1250,35 @@ const WORDS = [
   { en: "If + Past Simple, would / could + V", ru: "2nd Conditional (нереальное настоящее)", example: "If I knew English better, I could try to find a more well-paid job." },
   { en: "If + had + V3, would / could have + V3", ru: "3rd Conditional (нереальное прошлое)", example: "I would have passed the exam if I had prepared for it better." },
   { en: "If + had + V3, would never have + V3", ru: "3rd Conditional с отрицанием и never", example: "If he hadn't told me this thing, I would have never known about it." },
-  { en: "follow one's advice", ru: "последовать чьему-то совету (без предлога)", example: "If he had followed his parents' advice, he would have become a lawyer." }
+  { en: "follow one's advice", ru: "последовать чьему-то совету (без предлога)", example: "If he had followed his parents' advice, he would have become a lawyer." },
+  // ===== Урок 237 (лексика + тренажёр Conditionals / Wish / If only / High time) =====
+  { en: "personnel", ru: "персонал, сотрудники", example: "The boss will do it if the personnel supports this decision." },
+  { en: "staff", ru: "штат, коллектив, персонал", example: "The boss would have done it if the staff had supported this idea." },
+  { en: "disgusting", ru: "отвратительный, мерзкий", example: "It will be disgusting if they start doing it." },
+  { en: "tremendous success", ru: "колоссальный, огромный успех", example: "If you had done everything properly, it would have been a tremendous success." },
+  { en: "sympathetic to", ru: "отзывчивый, сочувствующий к", example: "I wish he were more sympathetic to other people." },
+  { en: "spicy food", ru: "острая еда", example: "I wish I hadn't eaten so much spicy food yesterday." },
+  { en: "make corrections", ru: "вносить исправления (глагол make)", example: "If I had known it, I would have made several corrections in my work." },
+  { en: "break down", ru: "сломаться (о машине / технике)", example: "If only the car hadn't broken down." },
+  { en: "further / farther", ru: "дальше", example: "If you go a little further, you'll see a waterfall." },
+  { en: "waterfall", ru: "водопад", example: "If you had walked a little further, you would have seen a very beautiful waterfall." },
+  { en: "mattress", ru: "матрас", example: "I wish this mattress were more comfortable." },
+  { en: "review", ru: "отзыв, обзор", example: "I'll watch this movie if the reviews are good." },
+  { en: "certificate", ru: "сертификат", example: "If I hadn't enrolled on that course, I wouldn't have got a certificate." },
+  { en: "helicopter", ru: "вертолёт", example: "He wishes he had a helicopter." },
+  { en: "bracelet", ru: "браслет", example: "She wishes she had such a bracelet." },
+  { en: "souvenir", ru: "сувенир", example: "If the souvenir weren't so expensive, I would buy it." },
+  { en: "announce", ru: "объявлять, анонсировать", example: "It's high time the government announced it." },
+  { en: "fail an exam", ru: "провалить экзамен", example: "If only I hadn't failed this exam." },
+  { en: "graduate from", ru: "окончить университет (предлог from)", example: "If only he had graduated from university." },
+  { en: "ask for help", ru: "попросить о помощи (предлог for)", example: "I'll ask them for help if they don't mind." },
+  { en: "proper measures", ru: "надлежащие меры", example: "I wish proper measures were taken." },
+  { en: "I wish + Past Simple (were)", ru: "Сожаление о настоящем («Жаль, что сейчас не...»)", example: "I wish I were younger." },
+  { en: "I wish + had + V3", ru: "Сожаление о прошлом («Жаль, что тогда не...»)", example: "I wish I had studied harder at school." },
+  { en: "If only + Past Simple", ru: "«Вот бы сейчас...» (сильное желание)", example: "If only I knew what to do." },
+  { en: "If only + had + V3", ru: "«Если бы только тогда...» (сильное сожаление о прошлом)", example: "If only I hadn't lost his phone number." },
+  { en: "It's high time + Past Simple", ru: "«Давно пора (сейчас)...» (глагол в V2!)", example: "It's high time we went to the airport." },
+  { en: "It's time for us to + V", ru: "«Нам пора...» (через for + инфинитив)", example: "It's time for us to go home." }
 ];
 
 const GRAMMAR = [
@@ -971,16 +1314,19 @@ const GRAMMAR = [
   { title: "How about, Worth + V-ing, Congratulate ON & Work FOR (Урок 232)", rule: "<b>1. How about / What about + V-ing</b>: предложение действия (<code>How about changing the subject?</code>).<br><b>2. Be worth + V-ing / noun</b>: «стоит того, чтобы сделать» (<code>worth reading / visiting / seeing</code>; для кино и мест — <code>seeing</code>, а не <code>watching</code>).<br><b>3. Congratulate on + V-ing</b>: всегда предлог <b>on</b> (не <i>with</i>).<br><b>4. Work FOR a company</b>: работать «в» компании передаётся через <b>for</b>.", examples: ["What about going to the restaurant?", "This movie is worth seeing.", "I'd like to congratulate you on passing the exam.", "I've been working for this company for five years."] },
   { title: "Face (без предлога), Invaluable vs Worthless & May have guessed (Урок 234)", rule: "<b>1. Face + noun</b>: «сталкиваться с трудностями» — предлог <b>with</b> не нужен (<code>face some difficulties</code>).<br><b>2. Invaluable</b>: не «бесполезный», а <b>«бесценный»</b> (<code>invaluable experience</code>). «Бесполезный» — это <i>worthless</i>.<br><b>3. Take your time vs Not take your time</b>: <code>Take your time!</code> — «не торопись»; <code>I'm not going to take your time</code> — «я не собираюсь отнимать твоё время».<br><b>4. May have + V3</b>: предположение о прошлом (<code>as you may have already guessed</code> — «как ты, возможно, уже догадался»).", examples: ["Moreover, you can face some difficulties.", "You'll get invaluable experience.", "Make sure you look through these files.", "As you may have already guessed, it will be on the agenda."] },
   { title: "To put it..., Инверсия удивления & Evidence/Proof (Урок 235)", rule: "<b>1. Управление резкостью</b>: <code>to put it another way</code> (нейтральный перефраз), <code>to put it mildly</code> (мягко говоря), <code>to put it bluntly</code> (прямо, без обиняков).<br><b>2. Инверсия удивления</b>: <code>прилагательное + as it may seem</code> (<code>Surprising / Strange as it may seem...</code>).<br><b>3. Evidence и Proof</b>: оба неисчисляемые (без артикля <i>a</i> и без <i>-s</i>).<br><b>4. Экстремальные прилагательные</b>: с <code>terrified</code> используют <b>absolutely</b>, а не <i>very</i>.", examples: ["To put it mildly, his professionalism leaves a lot to be desired.", "To put it bluntly, I don't share your point of view.", "Surprising as it may seem, she has six kids.", "The police don't have enough evidence / proof.", "He was absolutely terrified when he saw a lion."] },
-  { title: "2nd vs 3rd Conditional — формулы, had had и ловушки (Урок 236)", rule: "<b>1. 2nd Conditional (нереальное настоящее/будущее)</b>: <code>If + Past Simple, would/could + V</code>. Глагол <i>to be</i> в условии ставится в форму <b>were</b> для всех лиц (<code>If I were you...</code>).<br><b>2. 3rd Conditional (нереальное прошлое)</b>: <code>If + had + V3, would/could have + V3</code>.<br><b>3. Двойное had had</b>: первое <code>had</code> — вспомогательный глагол Past Perfect, второе <code>had</code> — 3-я форма глагола <i>have</i> (<code>If I had had enough money...</code>).<br><b>4. Главные ловушки</b>: никогда не ставь <code>would</code> сразу после <code>if</code>; если <code>if</code> в середине — запятая не нужна.<br><b>5. Предлоги</b>: <code>enroll on/in a course</code>, <code>listen to advice</code> (но <code>follow advice</code> без предлога), <code>get into an embarrassing situation</code>, <code>get in/into a car crash</code>.", examples: ["If he had one million, he would buy a more spacious house.", "If I were you, I would take this job offer.", "If I had had enough money, I would have bought that house.", "I would have passed the exam if I had prepared for it better.", "If he hadn't worked so well, they wouldn't have hired him."] }
+  { title: "2nd vs 3rd Conditional — формулы, had had и ловушки (Урок 236)", rule: "<b>1. 2nd Conditional (нереальное настоящее/будущее)</b>: <code>If + Past Simple, would/could + V</code>. Глагол <i>to be</i> в условии ставится в форму <b>were</b> для всех лиц (<code>If I were you...</code>).<br><b>2. 3rd Conditional (нереальное прошлое)</b>: <code>If + had + V3, would/could have + V3</code>.<br><b>3. Двойное had had</b>: первое <code>had</code> — вспомогательный глагол Past Perfect, второе <code>had</code> — 3-я форма глагола <i>have</i> (<code>If I had had enough money...</code>).<br><b>4. Главные ловушки</b>: никогда не ставь <code>would</code> сразу после <code>if</code>; если <code>if</code> в середине — запятая не нужна.<br><b>5. Предлоги</b>: <code>enroll on/in a course</code>, <code>listen to advice</code> (но <code>follow advice</code> без предлога), <code>get into an embarrassing situation</code>, <code>get in/into a car crash</code>.", examples: ["If he had one million, he would buy a more spacious house.", "If I were you, I would take this job offer.", "If I had had enough money, I would have bought that house.", "I would have passed the exam if I had prepared for it better.", "If he hadn't worked so well, they wouldn't have hired him."] },
+  { title: "Все 4 Conditionals + Wish / If only / It's high time (Урок 237)", rule: "<b>1. Шкала реальности</b>: 0 (факт) <code>If + Present, Present</code>; 1 (реальное будущее) <code>If + Present, will + V</code>; 2 (нереальное сейчас) <code>If + Past, would/could + V</code>; 3 (нереальное прошлое) <code>If + had + V3, would/could have + V3</code>.<br><b>2. Wish / If only</b>: о настоящем → <code>Past Simple (were)</code>; о прошлом → <code>had + V3</code>.<br><b>3. It's (high) time</b>: с подлежащим всегда <code>Past Simple</code> (<code>It's high time we went</code>), с <code>for us</code> — инфинитив (<code>It's time for us to go</code>).<br><b>4. Глаголы и предлоги</b>: <code>make corrections</code> (не <i>do</i>), <code>graduate from</code>, <code>sympathetic to</code>, <code>ask someone for help</code>.", examples: ["The boss will do it if the personnel supports this decision.", "I wish I were younger.", "If only I hadn't lost his phone number.", "It's high time we went to the airport.", "It's time for us to go home.", "It's high time he found a job.", "I wish I hadn't eaten so much spicy food yesterday."] }
   
 ];
 
 /* ============================================================
-   СОСТОЯНИЕ
+   СОСТОЯНИЕ И ХРАНИЛИЩЕ
    ============================================================ */
 
 const STORAGE_KEY = 'b2_stages_v1';
 const OLD_KEY = 'b2_learned_v2';
+const STATS_KEY = 'b2_methods_stats_v1';
+const DAILY_KEY = 'b2_daily_v1';
 const DAY_MS = 86400000;
 
 const STAGE_INFO = {
@@ -989,8 +1335,25 @@ const STAGE_INFO = {
   3: 'Слова, которые вы знаете. Повторяйте, чтобы не забыть.'
 };
 
+const DAILY_STEP_KEYS = ['cards', 'context', 'scramble', 'shadow', 'speak'];
+const DAILY_STEP_META = {
+  cards:    { label: 'Слова',    full: '1. Слова (активный recall)' },
+  context:  { label: 'Контекст', full: '2. Контекст и ловушки B2' },
+  scramble: { label: 'Сборка',   full: '3. Сборка фраз' },
+  shadow:   { label: 'Слух/Речь', full: '4. Слух и речь (Shadowing)' },
+  speak:    { label: 'Синтез',   full: '5. Своя речь (Синтез)' }
+};
+
+const DAILY_TARGETS = {
+  light:    { label: 'Лёгкий (~10 мин)',   cards: 6,  context: 3, scramble: 2, shadow: 2, speak: 1 },
+  standard: { label: 'Стандарт (~15 мин)', cards: 10, context: 5, scramble: 4, shadow: 4, speak: 2 },
+  intense:  { label: 'Интенсив (~25 мин)', cards: 16, context: 8, scramble: 6, shadow: 6, speak: 3 }
+};
+
 let state = {
-  words: {},           // { "abandon": { status: 'learning'|'known', lastSeen } }
+  words: {},
+  stats: { errors: {}, solved: 0, bestBlitz: 0, notes: [] },
+  daily: { streak: 0, bestStreak: 0, history: [], intensity: 'standard', today: null },
   currentStage: 1,
   stageLists: { 1: null, 2: null, 3: null },
   stagePos: { 1: 0, 2: 0, 3: 0 },
@@ -1001,106 +1364,458 @@ let state = {
   autoplay: false
 };
 
+let mState = {
+  method: 'daily',       // daily | cloze | scramble | traps | audio | blitz | synthesis
+  pool: 'recent',        // recent | learning | weak | all
+  source: 'mix',         // mix | grammar | words
+  focusGrammarIdx: null,
+  audioType: 'word',     // word | sentence
+  audioRate: 0.95,
+  current: null,
+  answered: false,
+  lastCorrect: false,
+  // scramble
+  tokens: [],
+  picked: [],
+  // blitz
+  blitzRunning: false,
+  blitzTimer: null,
+  blitzTime: 60,
+  blitzScore: 0,
+  blitzStreak: 0,
+  blitzMistakes: [],
+  // synthesis
+  synthWord: null,
+  synthGrammarIdx: 0,
+  synthShowHint: false
+};
+
+let dailyState = {
+  activeStep: null,      // cards | context | scramble | shadow | speak | done
+  showRule: false,
+  item: null,
+  answered: false,
+  lastCorrect: false,
+  // scramble inside daily
+  tokens: [],
+  picked: [],
+  // shadow
+  shadowRate: 0.95,
+  shadowText: '',
+  // speak
+  speakDraft: '',
+  speakHint: false,
+  // recognition
+  recognizing: false,
+  recTarget: null,       // 'shadow' | 'speak' | null
+  recTranscript: '',
+  recObj: null,
+  // session toggle
+  contextToggle: 0,
+  cardToggle: 0
+};
+
 /* ---------- STORAGE ---------- */
 
-function loadWords() {
+function defaultStats() {
+  return { errors: {}, solved: 0, bestBlitz: 0, notes: [] };
+}
+
+function defaultDaily() {
+  return { streak: 0, bestStreak: 0, history: [], intensity: 'standard', today: null };
+}
+
+function normalizeStats(sp) {
+  if (!sp || typeof sp !== 'object') return defaultStats();
+  const errors = {};
+  if (sp.errors && typeof sp.errors === 'object') {
+    for (const [k, v] of Object.entries(sp.errors)) {
+      const num = parseInt(v, 10);
+      if (num > 0) errors[k] = num;
+    }
+  }
+  const notes = Array.isArray(sp.notes)
+    ? sp.notes
+        .filter(n => n && typeof n === 'object' && typeof n.text === 'string' && n.text.trim())
+        .map(n => ({
+          word: String(n.word || ''),
+          grammar: String(n.grammar || ''),
+          text: String(n.text || ''),
+          date: Number(n.date) || 0
+        }))
+        .slice(0, 50)
+    : [];
+  return {
+    errors,
+    solved: Math.max(0, parseInt(sp.solved, 10) || 0),
+    bestBlitz: Math.max(0, parseInt(sp.bestBlitz, 10) || 0),
+    notes
+  };
+}
+
+function normalizeSteps(stepsObj) {
+  const src = stepsObj && typeof stepsObj === 'object' ? stepsObj : {};
+  const out = {};
+  for (const k of DAILY_STEP_KEYS) out[k] = Math.max(0, parseInt(src[k], 10) || 0);
+  return out;
+}
+
+function normalizeDaily(dp) {
+  if (!dp || typeof dp !== 'object') return defaultDaily();
+  const intensity = DAILY_TARGETS[dp.intensity] ? dp.intensity : 'standard';
+  const history = Array.isArray(dp.history)
+    ? Array.from(new Set(dp.history.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort().slice(-365)
+    : [];
+  let today = null;
+  if (dp.today && typeof dp.today === 'object' && typeof dp.today.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dp.today.date)) {
+    const gIdx = parseInt(dp.today.grammarIdx, 10);
+    today = {
+      date: dp.today.date,
+      grammarIdx: (!isNaN(gIdx) && gIdx >= 0 && gIdx < GRAMMAR.length) ? gIdx : 0,
+      steps: normalizeSteps(dp.today.steps),
+      completed: Boolean(dp.today.completed)
+    };
+  }
+  const streak = computeStreak(history);
+  const bestStreak = Math.max(streak, parseInt(dp.bestStreak, 10) || 0, parseInt(dp.streak, 10) || 0);
+  return { streak, bestStreak, history, intensity, today };
+}
+
+function loadAll() {
+  // 1. words (with migration from OLD_KEY)
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        state.words = parsed;
-        return;
-      }
-    }
-    const oldRaw = localStorage.getItem(OLD_KEY);
-    if (oldRaw) {
-      const old = JSON.parse(oldRaw);
-      state.words = {};
-      if (Array.isArray(old)) {
-        old.forEach(en => { state.words[en] = { status: 'known', lastSeen: 0 }; });
-      } else if (old && typeof old === 'object') {
-        for (const [en, data] of Object.entries(old)) {
-          state.words[en] = {
-            status: data.nextReview === null ? 'known' : 'learning',
-            lastSeen: data.lastSeen || 0
-          };
+      if (parsed && typeof parsed === 'object') state.words = parsed;
+    } else {
+      const oldRaw = localStorage.getItem(OLD_KEY);
+      if (oldRaw) {
+        const old = JSON.parse(oldRaw);
+        state.words = {};
+        if (Array.isArray(old)) {
+          old.forEach(en => { state.words[en] = { status: 'known', lastSeen: 0 }; });
+        } else if (old && typeof old === 'object') {
+          for (const [en, data] of Object.entries(old)) {
+            state.words[en] = { status: data.nextReview === null ? 'known' : 'learning', lastSeen: data.lastSeen || 0 };
+          }
         }
+        saveWords();
       }
-      saveWords();
     }
-  } catch (e) {
-    state.words = {};
+  } catch (e) { state.words = {}; }
+
+  // 2. methods stats
+  try {
+    const sRaw = localStorage.getItem(STATS_KEY);
+    if (sRaw) state.stats = normalizeStats(JSON.parse(sRaw));
+  } catch (e) { state.stats = defaultStats(); }
+
+  // 3. daily plan
+  try {
+    const dRaw = localStorage.getItem(DAILY_KEY);
+    if (dRaw) state.daily = normalizeDaily(JSON.parse(dRaw));
+  } catch (e) { state.daily = defaultDaily(); }
+
+  ensureDailyToday();
+}
+
+function saveWords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.words)); }
+function saveStats() { localStorage.setItem(STATS_KEY, JSON.stringify(state.stats)); }
+function saveDaily() { localStorage.setItem(DAILY_KEY, JSON.stringify(state.daily)); }
+
+function logAttempt(wordEn, isCorrect) {
+  state.stats.solved = (state.stats.solved || 0) + 1;
+  if (wordEn) {
+    if (!isCorrect) {
+      state.stats.errors[wordEn] = (state.stats.errors[wordEn] || 0) + 1;
+      state.words[wordEn] = { status: 'learning', lastSeen: Date.now() };
+      saveWords();
+    } else if (state.stats.errors[wordEn] > 0) {
+      state.stats.errors[wordEn] = Math.max(0, state.stats.errors[wordEn] - 1);
+      if (state.stats.errors[wordEn] === 0) delete state.stats.errors[wordEn];
+    }
   }
+  saveStats();
+  updateStageCounts();
 }
 
-function saveWords() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.words));
+/* ---------- DAILY DATE & STREAK HELPERS ---------- */
+
+function getDateKey(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
-/* ---------- EXPORT / IMPORT (WHATSAPP & FILE) ---------- */
+function getTodayKey() {
+  return getDateKey(new Date());
+}
+
+function parseDateKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function shiftDateKey(key, deltaDays) {
+  const dt = parseDateKey(key);
+  dt.setDate(dt.getDate() + deltaDays);
+  return getDateKey(dt);
+}
+
+function computeStreak(history) {
+  if (!Array.isArray(history) || !history.length) return 0;
+  const set = new Set(history);
+  const today = getTodayKey();
+  const yesterday = shiftDateKey(today, -1);
+  let cursor = set.has(today) ? today : (set.has(yesterday) ? yesterday : null);
+  if (!cursor) return 0;
+  let streak = 0;
+  while (set.has(cursor)) {
+    streak++;
+    cursor = shiftDateKey(cursor, -1);
+  }
+  return streak;
+}
+
+function getDayNumber(dateKey) {
+  const dt = parseDateKey(dateKey);
+  return Math.floor(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / DAY_MS);
+}
+
+function ensureDailyToday() {
+  const todayKey = getTodayKey();
+  if (!state.daily || typeof state.daily !== 'object') state.daily = defaultDaily();
+  if (!DAILY_TARGETS[state.daily.intensity]) state.daily.intensity = 'standard';
+  if (!Array.isArray(state.daily.history)) state.daily.history = [];
+
+  if (!state.daily.today || state.daily.today.date !== todayKey) {
+    const gIdx = GRAMMAR.length ? (Math.abs(getDayNumber(todayKey)) % GRAMMAR.length) : 0;
+    const alreadyInHistory = state.daily.history.includes(todayKey);
+    state.daily.today = {
+      date: todayKey,
+      grammarIdx: gIdx,
+      steps: { cards: 0, context: 0, scramble: 0, shadow: 0, speak: 0 },
+      completed: alreadyInHistory
+    };
+  } else {
+    state.daily.today.steps = normalizeSteps(state.daily.today.steps);
+    if (isNaN(state.daily.today.grammarIdx) || state.daily.today.grammarIdx < 0 || state.daily.today.grammarIdx >= GRAMMAR.length) {
+      state.daily.today.grammarIdx = 0;
+    }
+  }
+
+  state.daily.streak = computeStreak(state.daily.history);
+  state.daily.bestStreak = Math.max(state.daily.bestStreak || 0, state.daily.streak);
+  saveDaily();
+}
+
+function getDailyTotals() {
+  ensureDailyToday();
+  const target = DAILY_TARGETS[state.daily.intensity] || DAILY_TARGETS.standard;
+  const steps = state.daily.today.steps;
+  let done = 0;
+  let total = 0;
+  let allDone = true;
+  for (const k of DAILY_STEP_KEYS) {
+    const t = target[k];
+    const c = Math.min(steps[k] || 0, t);
+    done += c;
+    total += t;
+    if ((steps[k] || 0) < t) allDone = false;
+  }
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, allDone, target, steps };
+}
+
+function recordDailyStep(stepKey) {
+  ensureDailyToday();
+  const today = state.daily.today;
+  today.steps[stepKey] = (today.steps[stepKey] || 0) + 1;
+  const totals = getDailyTotals();
+
+  let justCompletedDay = false;
+  if (totals.allDone && !today.completed) {
+    today.completed = true;
+    justCompletedDay = true;
+    if (!state.daily.history.includes(today.date)) {
+      state.daily.history.push(today.date);
+      state.daily.history.sort();
+      if (state.daily.history.length > 365) state.daily.history = state.daily.history.slice(-365);
+    }
+  } else if (totals.allDone && !state.daily.history.includes(today.date)) {
+    state.daily.history.push(today.date);
+    state.daily.history.sort();
+  }
+
+  state.daily.streak = computeStreak(state.daily.history);
+  state.daily.bestStreak = Math.max(state.daily.bestStreak || 0, state.daily.streak);
+  saveDaily();
+  renderDailyBanner();
+
+  if (justCompletedDay) {
+    showToast(`План дня выполнен! Серия: ${state.daily.streak} дн. 🔥`);
+  }
+  return { stepDone: today.steps[stepKey] >= totals.target[stepKey], allDone: totals.allDone, justCompletedDay };
+}
+
+/* ---------- EXPORT / IMPORT (UNIFIED SYNC v2 + LEGACY v1) ---------- */
 
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
 function encodeProgress() {
-  const compact = {};
+  ensureDailyToday();
+  const wCompact = {};
   for (const [en, data] of Object.entries(state.words)) {
     if (!data || !data.status) continue;
-    compact[en] = [data.status === 'known' ? 1 : 0, Math.floor((data.lastSeen || 0) / 1000)];
+    wCompact[en] = [data.status === 'known' ? 1 : 0, Math.floor((data.lastSeen || 0) / 1000)];
   }
-  const json = JSON.stringify(compact);
-  return 'B2SYNC:' + btoa(unescape(encodeURIComponent(json)));
+  const t = state.daily.today;
+  const payload = {
+    _v: 2,
+    w: wCompact,
+    s: {
+      e: state.stats.errors || {},
+      v: state.stats.solved || 0,
+      b: state.stats.bestBlitz || 0,
+      n: (state.stats.notes || []).slice(0, 50).map(n => [
+        n.word || '',
+        n.grammar || '',
+        n.text || '',
+        Math.floor((n.date || 0) / 1000)
+      ])
+    },
+    d: {
+      st: state.daily.streak || 0,
+      bs: state.daily.bestStreak || 0,
+      m: state.daily.intensity || 'standard',
+      h: (state.daily.history || []).slice(-365),
+      t: t ? {
+        dt: t.date,
+        g: t.grammarIdx || 0,
+        p: DAILY_STEP_KEYS.map(k => (t.steps && t.steps[k]) || 0),
+        c: t.completed ? 1 : 0
+      } : null
+    }
+  };
+  return 'B2SYNC:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+}
+
+function decodeWordsCompact(compact) {
+  const restored = {};
+  if (!compact || typeof compact !== 'object') return restored;
+  for (const [en, arr] of Object.entries(compact)) {
+    if (Array.isArray(arr)) {
+      restored[en] = { status: arr[0] === 1 ? 'known' : 'learning', lastSeen: (arr[1] || 0) * 1000 };
+    } else if (arr && typeof arr === 'object' && arr.status) {
+      restored[en] = { status: arr.status === 'known' ? 'known' : 'learning', lastSeen: Number(arr.lastSeen) || 0 };
+    }
+  }
+  return restored;
 }
 
 function decodeProgress(raw) {
-  const text = raw.trim();
+  const text = String(raw || '').trim();
   if (!text) throw new Error('Пусто');
 
   if (text.startsWith('B2SYNC:')) {
-    const json = decodeURIComponent(escape(atob(text.slice(7).trim())));
-    const compact = JSON.parse(json);
-    const restored = {};
-    for (const [en, arr] of Object.entries(compact)) {
-      restored[en] = {
-        status: arr[0] === 1 ? 'known' : 'learning',
-        lastSeen: (arr[1] || 0) * 1000
-      };
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(text.slice(7).trim()))));
+    if (parsed && parsed._v === 2 && typeof parsed === 'object') {
+      const words = decodeWordsCompact(parsed.w);
+      const sRaw = parsed.s || {};
+      const stats = normalizeStats({
+        errors: sRaw.e || {},
+        solved: sRaw.v || 0,
+        bestBlitz: sRaw.b || 0,
+        notes: Array.isArray(sRaw.n)
+          ? sRaw.n.map(arr => ({
+              word: arr[0] || '',
+              grammar: arr[1] || '',
+              text: arr[2] || '',
+              date: (arr[3] || 0) * 1000
+            }))
+          : []
+      });
+      let daily = null;
+      if (parsed.d && typeof parsed.d === 'object') {
+        const dRaw = parsed.d;
+        let todayObj = null;
+        if (dRaw.t && typeof dRaw.t === 'object' && dRaw.t.dt) {
+          const steps = {};
+          const pArr = Array.isArray(dRaw.t.p) ? dRaw.t.p : [];
+          DAILY_STEP_KEYS.forEach((k, idx) => { steps[k] = Math.max(0, parseInt(pArr[idx], 10) || 0); });
+          todayObj = {
+            date: dRaw.t.dt,
+            grammarIdx: parseInt(dRaw.t.g, 10) || 0,
+            steps,
+            completed: dRaw.t.c === 1
+          };
+        }
+        daily = normalizeDaily({
+          streak: dRaw.st || 0,
+          bestStreak: dRaw.bs || 0,
+          intensity: dRaw.m || 'standard',
+          history: Array.isArray(dRaw.h) ? dRaw.h : [],
+          today: todayObj
+        });
+      }
+      return { words, stats, daily, isLegacy: false };
     }
-    return restored;
+
+    // Legacy v1 B2SYNC:
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return { words: decodeWordsCompact(parsed), stats: null, daily: null, isLegacy: true };
+    }
+    throw new Error('Неверный формат B2SYNC');
   }
 
   const parsed = JSON.parse(text);
-  if (parsed && typeof parsed === 'object') return parsed;
-  throw new Error('Неверный формат');
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Неверный формат JSON');
+  }
+
+  // v2 JSON backup
+  if (parsed._v === 2 || (parsed.words && typeof parsed.words === 'object' && !Array.isArray(parsed.words) && !parsed.words.status)) {
+    return {
+      words: decodeWordsCompact(parsed.words),
+      stats: parsed.stats ? normalizeStats(parsed.stats) : null,
+      daily: parsed.daily ? normalizeDaily(parsed.daily) : null,
+      isLegacy: false
+    };
+  }
+
+  // Legacy v1 JSON backup: { "word": { status, lastSeen } }
+  return { words: decodeWordsCompact(parsed), stats: null, daily: null, isLegacy: true };
 }
 
 async function exportData() {
+  ensureDailyToday();
   const syncCode = encodeProgress();
-
   let copied = false;
-  try {
-    await navigator.clipboard.writeText(syncCode);
-    copied = true;
-  } catch (e) {}
+  try { await navigator.clipboard.writeText(syncCode); copied = true; } catch (e) {}
 
-  const blob = new Blob([JSON.stringify(state.words, null, 2)], { type: 'application/json' });
+  const fullBackup = {
+    _v: 2,
+    exportedAt: new Date().toISOString(),
+    words: state.words,
+    stats: state.stats,
+    daily: state.daily
+  };
+  const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const date = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `english-b2-progress-${date}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = `english-b2-progress-${getTodayKey()}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  showToast(copied ? 'Код скопирован для WhatsApp + файл скачан' : 'Файл скачан (код можно скопировать из него)');
+  showToast(copied ? 'Код скопирован (слова + методы + план дня) + файл скачан' : 'Файл скачан (слова + методы + план дня)');
 }
 
 function openImportModal() {
@@ -1108,37 +1823,56 @@ function openImportModal() {
   document.getElementById('importModal').classList.add('open');
   setTimeout(() => document.getElementById('importTextarea').focus(), 50);
 }
-
-function closeImportModal() {
-  document.getElementById('importModal').classList.remove('open');
-}
-
+function closeImportModal() { document.getElementById('importModal').classList.remove('open'); }
 function handleFileImport(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => {
-    document.getElementById('importTextarea').value = e.target.result;
-    applyImportedData();
-  };
+  reader.onload = e => { document.getElementById('importTextarea').value = e.target.result; applyImportedData(); };
   reader.readAsText(file);
   event.target.value = '';
 }
-
 function applyImportedData() {
   try {
-    const raw = document.getElementById('importTextarea').value;
-    const restored = decodeProgress(raw);
-    state.words = restored;
+    const restored = decodeProgress(document.getElementById('importTextarea').value);
+    state.words = restored.words || {};
     saveWords();
-    rebuildList(1);
-    rebuildList(2);
-    rebuildList(3);
+
+    if (restored.stats !== null) {
+      state.stats = normalizeStats(restored.stats);
+      saveStats();
+    }
+    if (restored.daily !== null) {
+      state.daily = normalizeDaily(restored.daily);
+      ensureDailyToday();
+      saveDaily();
+    } else {
+      ensureDailyToday();
+    }
+
+    rebuildList(1); rebuildList(2); rebuildList(3);
     state.revealed = false;
     renderTrainer();
     renderWords();
+    renderDailyBanner();
+
+    if (document.getElementById('view-methods').classList.contains('active')) {
+      renderMethodFilters();
+      if (mState.method === 'daily') {
+        dailyState.activeStep = null;
+        loadDailyStep();
+      } else {
+        nextMethodItem();
+      }
+    }
+
     closeImportModal();
-    showToast(`Загружено слов: ${Object.keys(restored).length}`);
+    const wCount = Object.keys(state.words).length;
+    if (restored.isLegacy) {
+      showToast(`Загружено слов: ${wCount} (старый формат — статистика сохранена)`);
+    } else {
+      showToast(`Загружено: слов ${wCount} · решено ${state.stats.solved} · серия ${state.daily.streak} дн.`);
+    }
   } catch (e) {
     alert('Не удалось распознать данные. Убедись, что скопировал всю строку B2SYNC:... или выбрал правильный .json файл.');
   }
@@ -1150,6 +1884,17 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
 function getPool(stage) {
   if (stage === 1) return WORDS.slice();
   if (stage === 2) return WORDS.filter(w => state.words[w.en]?.status === 'learning');
@@ -1157,76 +1902,139 @@ function getPool(stage) {
   return [];
 }
 
-/* ---------- УМНЫЙ РАНДОМ ---------- */
+function getMethodWordPool() {
+  if (mState.pool === 'recent') return WORDS.slice(-55);
+  if (mState.pool === 'learning') {
+    const list = WORDS.filter(w => state.words[w.en]?.status === 'learning');
+    return list.length >= 4 ? list : WORDS.slice(-55);
+  }
+  if (mState.pool === 'weak') {
+    const list = WORDS.filter(w => (state.stats.errors[w.en] || 0) > 0);
+    return list.length >= 4 ? list : WORDS.filter(w => state.words[w.en]?.status === 'learning').concat(WORDS.slice(-30));
+  }
+  return WORDS.slice();
+}
+
+function getDailyWordPool() {
+  const learning = WORDS.filter(w => state.words[w.en]?.status === 'learning');
+  const weak = WORDS.filter(w => (state.stats.errors[w.en] || 0) > 0);
+  const recent = WORDS.slice(-55);
+  const map = new Map();
+  weak.forEach(w => map.set(w.en, w));
+  learning.forEach(w => map.set(w.en, w));
+  recent.forEach(w => map.set(w.en, w));
+  const combined = Array.from(map.values());
+  return combined.length >= 8 ? combined : WORDS.slice();
+}
+
 function smartShuffle(words) {
   const now = Date.now();
   const pool = words.map(w => {
     const data = state.words[w.en];
+    const errs = state.stats.errors[w.en] || 0;
     const days = data && data.lastSeen ? (now - data.lastSeen) / DAY_MS : 999;
     const stale = Math.min(days / 30, 1);
-    let weight;
-    if (!data) weight = 3;
-    else if (data.status === 'learning') weight = 3 + stale;
-    else weight = 1 + stale * 2;
+    let weight = !data ? 3 : (data.status === 'learning' ? 3 + stale : 1 + stale * 2);
+    weight += errs * 1.8;
     weight *= 0.3 + Math.random() * 0.7;
     return { w, weight };
   });
-
   const result = [];
   while (pool.length) {
     const total = pool.reduce((s, x) => s + x.weight, 0);
-    let r = Math.random() * total;
-    let idx = pool.length - 1;
-    for (let i = 0; i < pool.length; i++) {
-      r -= pool[i].weight;
-      if (r <= 0) { idx = i; break; }
-    }
-    result.push(pool[idx].w);
-    pool.splice(idx, 1);
+    let r = Math.random() * total, idx = pool.length - 1;
+    for (let i = 0; i < pool.length; i++) { r -= pool[i].weight; if (r <= 0) { idx = i; break; } }
+    result.push(pool[idx].w); pool.splice(idx, 1);
   }
   return result;
 }
 
-function rebuildList(stage) {
-  state.stageLists[stage] = smartShuffle(getPool(stage));
-  state.stagePos[stage] = 0;
-}
+function rebuildList(stage) { state.stageLists[stage] = smartShuffle(getPool(stage)); state.stagePos[stage] = 0; }
 
 function getCurrentWord() {
   const s = state.currentStage;
   if (!state.stageLists[s]) rebuildList(s);
   let list = state.stageLists[s];
-  let pos = state.stagePos[s];
-  if (pos >= list.length) {
-    if (list.length === 0) return null;
+  if (state.stagePos[s] >= list.length) {
+    if (!list.length) return null;
     rebuildList(s);
     list = state.stageLists[s];
-    state.stagePos[s] = 0;
     state.stageCycle[s] = (state.stageCycle[s] || 1) + 1;
-    if (list.length === 0) return null;
   }
   return list[state.stagePos[s]] || null;
 }
 
-/* ---------- SPEECH ---------- */
+/* ---------- SPEECH (TTS + OPTIONAL STT) ---------- */
 
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
+function speak(text, rate = 0.95) {
+  if (!('speechSynthesis' in window) || !text) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
-    u.rate = 0.95;
+    u.rate = rate;
     speechSynthesis.speak(u);
   } catch (e) {}
 }
+function speakCurrent() { const w = getCurrentWord(); if (w) speak(w.en); }
+function toggleAutoplay(v) { state.autoplay = v; }
 
-function speakCurrent() {
-  const w = getCurrentWord();
-  if (w) speak(w.en);
+const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+function stopSpeechRecognition() {
+  if (dailyState.recObj) {
+    try { dailyState.recObj.abort(); } catch (e) {}
+    dailyState.recObj = null;
+  }
+  dailyState.recognizing = false;
+  dailyState.recTarget = null;
 }
 
-function toggleAutoplay(v) { state.autoplay = v; }
+function toggleSpeechRec(target) {
+  if (!SpeechRecCtor) return showToast('Браузер не поддерживает голосовой ввод');
+  if (dailyState.recognizing) {
+    stopSpeechRecognition();
+    renderDaily();
+    return;
+  }
+  try {
+    const rec = new SpeechRecCtor();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    dailyState.recObj = rec;
+    dailyState.recognizing = true;
+    dailyState.recTarget = target;
+    dailyState.recTranscript = '';
+
+    rec.onresult = (event) => {
+      const txt = (event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript) || '';
+      dailyState.recTranscript = txt;
+      if (target === 'shadow') {
+        dailyState.shadowText = txt;
+      } else if (target === 'speak') {
+        const cur = dailyState.speakDraft.trim();
+        dailyState.speakDraft = cur ? (cur + ' ' + txt) : txt;
+      }
+    };
+    rec.onerror = (ev) => {
+      if (ev && ev.error && ev.error !== 'no-speech' && ev.error !== 'aborted') {
+        showToast('Ошибка микрофона: ' + ev.error);
+      }
+    };
+    rec.onend = () => {
+      dailyState.recognizing = false;
+      dailyState.recObj = null;
+      dailyState.recTarget = null;
+      if (mState.method === 'daily') renderDaily();
+    };
+    renderDaily();
+    rec.start();
+  } catch (e) {
+    stopSpeechRecognition();
+    showToast('Не удалось запустить микрофон');
+  }
+}
 
 /* ---------- CLOZE / HIGHLIGHT ---------- */
 
@@ -1234,16 +2042,13 @@ function findWordInExample(example, word) {
   if (!example || !word) return null;
   const wordLower = word.toLowerCase();
   const exLower = example.toLowerCase();
-
   let idx = exLower.indexOf(wordLower);
   if (idx !== -1) return { start: idx, end: idx + word.length };
-
-  const parts = wordLower.split(/\s+/).filter(w => w.length >= 3);
+  const parts = wordLower.split(/\s+/).filter(w => w.length >= 3 && !/[+/()]/.test(w));
   for (const part of parts) {
     idx = exLower.indexOf(part);
     if (idx !== -1) return { start: idx, end: idx + part.length };
-    const variants = [part + 's', part + 'es', part + 'ed', part + 'd', part + 'ing'];
-    for (const v of variants) {
+    for (const v of [part + 's', part + 'es', part + 'ed', part + 'd', part + 'ing']) {
       idx = exLower.indexOf(v);
       if (idx !== -1) return { start: idx, end: idx + v.length };
     }
@@ -1252,7 +2057,6 @@ function findWordInExample(example, word) {
 }
 
 function maskWord(example, word) {
-  if (!example) return null;
   const pos = findWordInExample(example, word);
   if (!pos) return null;
   return escapeHtml(example.slice(0, pos.start)) + '______' + escapeHtml(example.slice(pos.end));
@@ -1262,76 +2066,127 @@ function highlightWord(example, word) {
   if (!example) return '';
   const pos = findWordInExample(example, word);
   if (!pos) return escapeHtml(example);
-  return escapeHtml(example.slice(0, pos.start)) +
-         '<mark>' + escapeHtml(example.slice(pos.start, pos.end)) + '</mark>' +
-         escapeHtml(example.slice(pos.end));
+  return escapeHtml(example.slice(0, pos.start)) + '<mark>' + escapeHtml(example.slice(pos.start, pos.end)) + '</mark>' + escapeHtml(example.slice(pos.end));
 }
 
-/* ---------- TRAINER ---------- */
+function cleanGrammarExample(raw) {
+  let hint = '';
+  let text = raw.trim();
+  if (text.includes('→')) {
+    const parts = text.split('→');
+    hint = 'Исходник: ' + parts[0].trim();
+    text = parts[1].trim();
+  }
+  const paren = text.match(/\(([^)]+)\)\s*$/);
+  if (paren) {
+    hint = hint ? `${hint} · ${paren[1]}` : paren[1];
+    text = text.replace(/\s*\([^)]+\)\s*$/, '').trim();
+  }
+  if (text.includes(' / ')) text = text.split(' / ')[0].trim();
+  return { text, hint };
+}
+
+function normText(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function buildClozeQuestion(sourcePool) {
+  const filtered = sourcePool.filter(w => w.example && !w.en.includes('+') && !w.en.includes('...') && findWordInExample(w.example, w.en));
+  const list = filtered.length ? filtered : WORDS.filter(w => w.example && !w.en.includes('+') && !w.en.includes('...') && findWordInExample(w.example, w.en));
+  const w = pickRandom(list);
+  const pos = findWordInExample(w.example, w.en);
+  const answer = w.example.slice(pos.start, pos.end);
+  const answerLow = answer.toLowerCase();
+  const targetWordsCount = w.en.split(/\s+/).length;
+
+  const candidates = WORDS.filter(x => x.en !== w.en && x.en.toLowerCase() !== answerLow && !x.en.includes('+') && !x.en.includes('...'));
+  const sameLen = candidates.filter(x => x.en.split(/\s+/).length === targetWordsCount);
+  const poolForDist = shuffleArr(sameLen.length >= 6 ? sameLen : candidates);
+  const seen = new Set([answerLow]);
+  const distractors = [];
+  for (const cand of poolForDist) {
+    const low = cand.en.toLowerCase();
+    if (seen.has(low)) continue;
+    seen.add(low);
+    distractors.push(cand.en);
+    if (distractors.length === 3) break;
+  }
+  return { w, pos, answer, options: shuffleArr([answer, ...distractors]) };
+}
+
+/* ---------- CLASSIC TRAINER ---------- */
 
 function updateStageCounts() {
-  const learning = WORDS.filter(w => state.words[w.en]?.status === 'learning').length;
-  const known = WORDS.filter(w => state.words[w.en]?.status === 'known').length;
   document.getElementById('stageCount1').textContent = WORDS.length;
-  document.getElementById('stageCount2').textContent = learning;
-  document.getElementById('stageCount3').textContent = known;
+  document.getElementById('stageCount2').textContent = WORDS.filter(w => state.words[w.en]?.status === 'learning').length;
+  document.getElementById('stageCount3').textContent = WORDS.filter(w => state.words[w.en]?.status === 'known').length;
+}
+
+function renderDailyBanner() {
+  const el = document.getElementById('dailyBanner');
+  if (!el) return;
+  const totals = getDailyTotals();
+  const streak = state.daily.streak || 0;
+  const statusLabel = totals.allDone
+    ? 'План дня выполнен!'
+    : `План дня: ${totals.done} / ${totals.total}`;
+  el.innerHTML = `
+    <div class="daily-banner-left">
+      <span class="daily-streak-pill ${streak > 0 ? 'active' : ''}">🔥 ${streak} дн.</span>
+      <div class="daily-banner-text">
+        <div class="daily-banner-title">
+          <span>${statusLabel}</span>
+          <span>${totals.pct}%</span>
+        </div>
+        <div class="daily-mini-bar">
+          <div class="daily-mini-fill ${totals.allDone ? 'done' : ''}" style="width:${totals.pct}%"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn ${totals.allDone ? 'btn-ghost' : 'btn-primary'} btn-small" onclick="openDailyPlan()">
+      ${totals.allDone ? 'Открыть план' : 'План дня →'}
+    </button>
+  `;
+}
+
+function openDailyPlan() {
+  activateTab('methods');
+  switchMethod('daily');
 }
 
 function renderTrainer() {
   updateStageCounts();
-
+  renderDailyBanner();
   const card = document.getElementById('trainerCard');
   const controls = document.getElementById('trainerControls');
-  const info = document.getElementById('stageInfo');
-  const fill = document.getElementById('progressFill');
-  const text = document.getElementById('progressText');
-  const pct = document.getElementById('progressPct');
-
-  info.textContent = STAGE_INFO[state.currentStage];
-
+  document.getElementById('stageInfo').textContent = STAGE_INFO[state.currentStage];
   const list = state.stageLists[state.currentStage] || [];
   const pos = state.stagePos[state.currentStage];
   const total = list.length;
   const done = Math.min(pos, total);
   const percent = total ? Math.round((done / total) * 100) : 0;
-  fill.style.width = percent + '%';
-  pct.textContent = percent + '%';
+  document.getElementById('progressFill').style.width = percent + '%';
+  document.getElementById('progressPct').textContent = percent + '%';
 
   const w = getCurrentWord();
-
   if (!w) {
-    card.classList.add('no-click');
-    card.onclick = null;
-    controls.innerHTML = '';
-    text.textContent = '—';
-    fill.style.width = '0%';
-    pct.textContent = '0%';
-
-    let title, msg;
-    if (state.currentStage === 2) {
-      title = 'Всё выучено';
-      msg = 'В этом этапе пока пусто. Отмечайте слова как «не знаю» в разделе «Все», чтобы они сюда попали.';
-    } else if (state.currentStage === 3) {
-      title = 'Пока пусто';
-      msg = 'Отмечайте слова как «знаю» — они появятся здесь для повторения.';
-    } else {
-      title = 'Пусто';
-      msg = 'Список слов пуст.';
-    }
-    card.innerHTML = `<div class="done-msg"><h2>${title}</h2><p>${msg}</p></div>`;
+    card.classList.add('no-click'); card.onclick = null; controls.innerHTML = '';
+    document.getElementById('progressText').textContent = '—';
+    const msg = state.currentStage === 2 ? ['Всё выучено', 'Отмечайте сложные слова как «не знаю», чтобы они сюда попали.']
+              : state.currentStage === 3 ? ['Пока пусто', 'Отмечайте слова как «знаю» для повторения.']
+              : ['Пусто', 'Список слов пуст.'];
+    card.innerHTML = `<div class="done-msg"><h2>${msg[0]}</h2><p>${msg[1]}</p></div>`;
     return;
   }
 
-  text.textContent = (done + 1) + ' / ' + total;
-
+  document.getElementById('progressText').textContent = (done + 1) + ' / ' + total;
   card.classList.toggle('no-click', state.revealed);
   const frontIsEn = state.direction === 'en-ru';
-  const frontText = frontIsEn ? w.en : w.ru;
 
   if (!state.revealed) {
     const cloze = maskWord(w.example, w.en);
     let html = `<div class="card-word-row">
-      <span class="card-word">${escapeHtml(frontText)}</span>
+      <span class="card-word">${escapeHtml(frontIsEn ? w.en : w.ru)}</span>
       ${frontIsEn ? `<button class="speak-btn" onclick="event.stopPropagation(); speakCurrent()" title="Озвучить">${SPEAKER_SVG}</button>` : ''}
     </div>`;
     if (cloze) html += `<div class="card-example">${cloze}</div>`;
@@ -1350,110 +2205,1245 @@ function renderTrainer() {
       ${example ? `<div class="card-example">${example}</div>` : ''}
     `;
     card.onclick = null;
-
     const s = state.currentStage;
-    if (s === 1) {
-      controls.innerHTML = `
-        <button class="btn" onclick="markLearning()">Не знаю</button>
-        <button class="btn btn-primary" onclick="markKnown()">Знаю</button>
-      `;
-    } else if (s === 2) {
-      controls.innerHTML = `
-        <button class="btn" onclick="markLearning()">Ещё не знаю</button>
-        <button class="btn btn-primary" onclick="markKnown()">Теперь знаю</button>
-      `;
-    } else {
-      controls.innerHTML = `
-        <button class="btn" onclick="markLearning()">Забыл</button>
-        <button class="btn btn-primary" onclick="markKnown()">Знаю</button>
-      `;
-    }
+    const labels = s === 1 ? ['Не знаю', 'Знаю'] : s === 2 ? ['Ещё не знаю', 'Теперь знаю'] : ['Забыл', 'Знаю'];
+    controls.innerHTML = `<button class="btn" onclick="markLearning()">${labels[0]}</button><button class="btn btn-primary" onclick="markKnown()">${labels[1]}</button>`;
   }
 }
 
 function reveal() {
   if (!getCurrentWord() || state.revealed) return;
   state.revealed = true;
-  if (state.autoplay && getCurrentWord()) speak(getCurrentWord().en);
+  if (state.autoplay) speak(getCurrentWord().en);
   renderTrainer();
 }
-
 function markKnown() {
-  const w = getCurrentWord();
-  if (!w) return;
-  const s = state.currentStage;
-  if (!state.words[w.en]) state.words[w.en] = {};
-  state.words[w.en].status = 'known';
-  state.words[w.en].lastSeen = Date.now();
+  const w = getCurrentWord(); if (!w) return;
+  state.words[w.en] = { status: 'known', lastSeen: Date.now() };
   saveWords();
-
-  if (s === 2) {
-    state.stageLists[s].splice(state.stagePos[s], 1);
-  } else {
-    state.stagePos[s]++;
-  }
-  state.revealed = false;
-  renderTrainer();
+  if (state.currentStage === 2) state.stageLists[2].splice(state.stagePos[2], 1);
+  else state.stagePos[state.currentStage]++;
+  state.revealed = false; renderTrainer();
 }
-
 function markLearning() {
-  const w = getCurrentWord();
-  if (!w) return;
-  const s = state.currentStage;
-  if (!state.words[w.en]) state.words[w.en] = {};
-  state.words[w.en].status = 'learning';
-  state.words[w.en].lastSeen = Date.now();
+  const w = getCurrentWord(); if (!w) return;
+  state.words[w.en] = { status: 'learning', lastSeen: Date.now() };
   saveWords();
-
-  if (s === 3) {
-    state.stageLists[s].splice(state.stagePos[s], 1);
-  } else {
-    state.stagePos[s]++;
-  }
-  state.revealed = false;
-  renderTrainer();
+  if (state.currentStage === 3) state.stageLists[3].splice(state.stagePos[3], 1);
+  else state.stagePos[state.currentStage]++;
+  state.revealed = false; renderTrainer();
 }
-
 function switchStage(stage) {
-  state.currentStage = stage;
-  state.revealed = false;
-  document.querySelectorAll('.stage-tab').forEach(b => {
-    b.classList.toggle('active', parseInt(b.dataset.stage, 10) === stage);
-  });
-
-  const pool = getPool(stage);
-  const list = state.stageLists[stage];
-  if (!list || list.length !== pool.length) {
-    rebuildList(stage);
-  } else {
-    const poolSet = new Set(pool.map(w => w.en));
-    if (!list.every(w => poolSet.has(w.en))) rebuildList(stage);
-  }
-  renderTrainer();
+  state.currentStage = stage; state.revealed = false;
+  document.querySelectorAll('.stage-tab').forEach(b => b.classList.toggle('active', parseInt(b.dataset.stage, 10) === stage));
+  rebuildList(stage); renderTrainer();
 }
-
 function resetProgress() {
-  if (!confirm('Сбросить весь прогресс? Все слова вернутся в статус «новое».')) return;
+  if (!confirm('Сбросить весь прогресс (слова, статистику методов, блокнот и план дня)?')) return;
   state.words = {};
-  saveWords();
-  state.stageLists = { 1: null, 2: null, 3: null };
-  state.stagePos = { 1: 0, 2: 0, 3: 0 };
-  state.stageCycle = { 1: 1, 2: 1, 3: 1 };
+  state.stats = defaultStats();
+  state.daily = defaultDaily();
+  saveWords(); saveStats(); saveDaily();
+  ensureDailyToday();
+  rebuildList(1); rebuildList(2); rebuildList(3);
   state.revealed = false;
-  rebuildList(1);
-  rebuildList(2);
-  rebuildList(3);
-  renderTrainer();
-  renderWords();
+  dailyState.activeStep = null;
+  renderTrainer(); renderWords();
+  if (document.getElementById('view-methods').classList.contains('active')) {
+    if (mState.method === 'daily') loadDailyStep();
+    else nextMethodItem();
+  }
+  showToast('Прогресс сброшен');
 }
-
 function setDirection(dir) {
   state.direction = dir;
   document.querySelectorAll('.dir-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
   renderTrainer();
 }
 
-/* ---------- WORDS ---------- */
+/* ============================================================
+   7 РЕЖИМОВ ОБУЧЕНИЯ (ПЛАН ДНЯ + 6 ДИНАМИЧЕСКИХ АЛГОРИТМОВ)
+   ============================================================ */
+
+function stopBlitz() {
+  if (mState.blitzTimer) { clearInterval(mState.blitzTimer); mState.blitzTimer = null; }
+  mState.blitzRunning = false;
+}
+
+function switchMethod(name) {
+  stopBlitz();
+  stopSpeechRecognition();
+  mState.method = name;
+  mState.answered = false;
+  document.querySelectorAll('.method-pill').forEach(p => p.classList.toggle('active', p.dataset.method === name));
+  renderMethodFilters();
+  nextMethodItem();
+}
+
+function practiceGrammarRule(idx) {
+  mState.focusGrammarIdx = idx;
+  mState.source = 'grammar';
+  mState.synthGrammarIdx = idx;
+  activateTab('methods');
+  switchMethod('scramble');
+}
+
+function clearGrammarFocus() {
+  mState.focusGrammarIdx = null;
+  renderMethodFilters();
+  nextMethodItem();
+}
+
+function renderMethodFilters() {
+  const el = document.getElementById('methodFilters');
+  if (mState.method === 'daily') {
+    el.innerHTML = '';
+    return;
+  }
+  let html = '';
+
+  if (['cloze', 'audio', 'blitz', 'synthesis'].includes(mState.method) || (['scramble', 'traps'].includes(mState.method) && mState.source !== 'grammar')) {
+    html += `<select class="mini-select" onchange="mState.pool=this.value; nextMethodItem()">
+      <option value="recent" ${mState.pool==='recent'?'selected':''}>Последние 55 слов</option>
+      <option value="learning" ${mState.pool==='learning'?'selected':''}>Только «Учу»</option>
+      <option value="weak" ${mState.pool==='weak'?'selected':''}>Слабые (ошибки)</option>
+      <option value="all" ${mState.pool==='all'?'selected':''}>Вся база (${WORDS.length})</option>
+    </select>`;
+  }
+
+  if (['scramble', 'traps'].includes(mState.method)) {
+    html += `<select class="mini-select" onchange="mState.source=this.value; mState.focusGrammarIdx=null; renderMethodFilters(); nextMethodItem()">
+      <option value="mix" ${mState.source==='mix'?'selected':''}>Источник: Микс</option>
+      <option value="grammar" ${mState.source==='grammar'?'selected':''}>Только Грамматика</option>
+      <option value="words" ${mState.source==='words'?'selected':''}>Только Слова</option>
+    </select>`;
+  }
+
+  if (mState.method === 'audio') {
+    html += `<select class="mini-select" onchange="mState.audioType=this.value; nextMethodItem()">
+      <option value="word" ${mState.audioType==='word'?'selected':''}>Режим: Слово/фраза</option>
+      <option value="sentence" ${mState.audioType==='sentence'?'selected':''}>Режим: Предложение</option>
+    </select>
+    <select class="mini-select" onchange="mState.audioRate=parseFloat(this.value)">
+      <option value="0.95" ${mState.audioRate===0.95?'selected':''}>Скорость 1.0x</option>
+      <option value="0.75" ${mState.audioRate===0.75?'selected':''}>Медленно 0.75x</option>
+    </select>`;
+  }
+
+  if (mState.focusGrammarIdx !== null) {
+    const gTitle = GRAMMAR[mState.focusGrammarIdx]?.title || '';
+    html += `<span class="focus-badge">Фокус: ${escapeHtml(gTitle.slice(0, 34))}${gTitle.length>34?'…':''} <button onclick="clearGrammarFocus()">×</button></span>`;
+  }
+
+  el.innerHTML = html;
+}
+
+function nextMethodItem() {
+  mState.answered = false;
+  if (mState.method === 'daily') loadDailyStep();
+  else if (mState.method === 'cloze') loadCloze();
+  else if (mState.method === 'scramble') loadScramble();
+  else if (mState.method === 'traps') loadTrap();
+  else if (mState.method === 'audio') loadAudio();
+  else if (mState.method === 'blitz') renderBlitzScreen();
+  else if (mState.method === 'synthesis') loadSynthesis();
+}
+
+/* ============================================================
+   0. DAILY PLAN (ЕЖЕДНЕВНАЯ ТРЕНИРОВКА: 5 ШАГОВ К РЕЧИ)
+   ============================================================ */
+
+function findFirstIncompleteDailyStep() {
+  const { target, steps } = getDailyTotals();
+  for (const k of DAILY_STEP_KEYS) {
+    if ((steps[k] || 0) < target[k]) return k;
+  }
+  return 'done';
+}
+
+function setDailyIntensity(mode) {
+  if (!DAILY_TARGETS[mode]) return;
+  state.daily.intensity = mode;
+  saveDaily();
+  renderDailyBanner();
+  if (dailyState.activeStep === 'done' && !getDailyTotals().allDone) {
+    dailyState.activeStep = findFirstIncompleteDailyStep();
+    loadDailyStep();
+  } else {
+    renderDaily();
+  }
+}
+
+function cycleDailyGrammar() {
+  ensureDailyToday();
+  if (!GRAMMAR.length) return;
+  state.daily.today.grammarIdx = (state.daily.today.grammarIdx + 1) % GRAMMAR.length;
+  saveDaily();
+  if (dailyState.activeStep === 'scramble' || dailyState.activeStep === 'speak') {
+    loadDailyStep();
+  } else {
+    renderDaily();
+  }
+}
+
+function selectDailyStep(stepKey) {
+  stopSpeechRecognition();
+  dailyState.activeStep = stepKey;
+  loadDailyStep();
+}
+
+function loadDailyStep() {
+  ensureDailyToday();
+  stopSpeechRecognition();
+  dailyState.answered = false;
+  dailyState.lastCorrect = false;
+  dailyState.recTranscript = '';
+
+  const totals = getDailyTotals();
+  if (!dailyState.activeStep) {
+    dailyState.activeStep = totals.allDone ? 'done' : findFirstIncompleteDailyStep();
+  }
+  const step = dailyState.activeStep;
+
+  if (step === 'done') {
+    dailyState.item = null;
+    renderDaily();
+    return;
+  }
+
+  const gIdx = state.daily.today.grammarIdx || 0;
+  const g = GRAMMAR[gIdx] || GRAMMAR[0];
+
+  if (step === 'cards') {
+    const pool = smartShuffle(getDailyWordPool());
+    const w = pool[0] || WORDS[0];
+    const dir = (dailyState.cardToggle++ % 2 === 0) ? 'en-ru' : 'ru-en';
+    dailyState.item = { w, dir, revealed: false };
+  } else if (step === 'context') {
+    const useTrap = (dailyState.contextToggle++ % 2 === 1);
+    if (useTrap) {
+      const traps = buildTrapQuestions(getDailyWordPool(), 'mix', null);
+      if (traps.length) {
+        dailyState.item = { kind: 'trap', data: pickRandom(traps) };
+      } else {
+        dailyState.item = { kind: 'cloze', data: buildClozeQuestion(getDailyWordPool()) };
+      }
+    } else {
+      dailyState.item = { kind: 'cloze', data: buildClozeQuestion(getDailyWordPool()) };
+    }
+  } else if (step === 'scramble') {
+    const pool = [];
+    if (g && Array.isArray(g.examples)) {
+      g.examples.forEach(ex => {
+        const c = cleanGrammarExample(ex);
+        if (c.text.split(/\s+/).length >= 4 && c.text.split(/\s+/).length <= 15) {
+          pool.push({ text: c.text, hint: c.hint, title: g.title, rule: g.rule, wordEn: null });
+        }
+      });
+    }
+    if (Math.random() < 0.4 || !pool.length) {
+      getDailyWordPool().forEach(w => {
+        if (w.example && w.example.split(/\s+/).length >= 4 && w.example.split(/\s+/).length <= 14) {
+          pool.push({ text: w.example.trim(), hint: `Ключ: ${w.ru}`, title: w.en, rule: `<b>${escapeHtml(w.en)}</b> — ${escapeHtml(w.ru)}`, wordEn: w.en });
+        }
+      });
+    }
+    const item = pickRandom(pool.length ? pool : [{ text: "If I were you, I would take this job offer.", hint: "2nd Conditional", title: "Conditionals", rule: "", wordEn: null }]);
+    const words = item.text.split(/\s+/);
+    let shuffled = shuffleArr(words.map((t, i) => ({ id: i, text: t })));
+    if (shuffled.map(x => x.text).join(' ') === item.text && shuffled.length > 1) shuffled.reverse();
+    dailyState.item = item;
+    dailyState.tokens = shuffled;
+    dailyState.picked = [];
+  } else if (step === 'shadow') {
+    const wPool = getDailyWordPool().filter(w => w.example && !w.en.includes('+') && !w.en.includes('...'));
+    const w = pickRandom(wPool.length ? wPool : WORDS.filter(x => x.example));
+    dailyState.item = { w, text: w.example.trim() };
+    dailyState.shadowText = '';
+    speak(dailyState.item.text, dailyState.shadowRate);
+  } else if (step === 'speak') {
+    const wPool = getDailyWordPool().filter(w => !w.en.includes('+'));
+    const w = pickRandom(wPool.length ? wPool : WORDS);
+    dailyState.item = { w, gIdx, g };
+    dailyState.speakDraft = '';
+    dailyState.speakHint = false;
+  }
+
+  renderDaily();
+}
+
+function advanceDailyAfterStep(stepKey) {
+  const res = recordDailyStep(stepKey);
+  if (res.allDone) {
+    dailyState.activeStep = 'done';
+  } else if (res.stepDone) {
+    const next = findFirstIncompleteDailyStep();
+    dailyState.activeStep = next;
+  }
+  loadDailyStep();
+}
+
+function renderDailyDashboardHtml() {
+  const totals = getDailyTotals();
+  const { streak, bestStreak, history, intensity, today } = state.daily;
+  const g = GRAMMAR[today.grammarIdx] || GRAMMAR[0];
+  const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  const histSet = new Set(history);
+  const weekHtml = [];
+  for (let i = -6; i <= 0; i++) {
+    const key = shiftDateKey(today.date, i);
+    const dt = parseDateKey(key);
+    const isToday = i === 0;
+    const isDone = histSet.has(key);
+    weekHtml.push(`<span class="day-dot ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}" title="${key}">${dayNames[dt.getDay()]}</span>`);
+  }
+
+  return `
+    <div class="daily-dash">
+      <div class="daily-dash-top">
+        <div class="daily-title-group">
+          <span class="daily-title">План дня</span>
+          <span class="daily-streak-pill ${streak > 0 ? 'active' : ''}">🔥 ${streak} дн.</span>
+          <span class="daily-sub-meta">Рекорд: ${bestStreak} дн.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="daily-week">${weekHtml.join('')}</div>
+          <select class="mini-select" onchange="setDailyIntensity(this.value)">
+            ${Object.entries(DAILY_TARGETS).map(([k, v]) => `<option value="${k}" ${k===intensity?'selected':''}>${v.label}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="daily-progress-row">
+        <span>${totals.allDone ? 'Отличная работа — все 5 шагов выполнены!' : 'Прогресс на сегодня'}</span>
+        <span><b>${totals.done}</b> / ${totals.total} (${totals.pct}%)</span>
+      </div>
+      <div class="daily-progress-bar">
+        <div class="daily-progress-fill ${totals.allDone ? 'done' : ''}" style="width:${totals.pct}%"></div>
+      </div>
+
+      <div class="daily-grammar-bar">
+        <div class="daily-grammar-head">
+          <div class="daily-grammar-label"><span>Грамматика дня:</span> ${escapeHtml(g.title)}</div>
+          <div class="daily-grammar-btns">
+            <button class="btn btn-ghost btn-small" style="padding:4px 9px;font-size:12px" onclick="dailyState.showRule=!dailyState.showRule; renderDaily()">${dailyState.showRule ? 'Скрыть' : 'Правило'}</button>
+            <button class="btn btn-ghost btn-small" style="padding:4px 9px;font-size:12px" onclick="cycleDailyGrammar()" title="Сменить правило дня">↻</button>
+          </div>
+        </div>
+        ${dailyState.showRule ? `<div class="daily-grammar-rule">${g.rule}</div>` : ''}
+      </div>
+
+      <div class="daily-stepper">
+        ${DAILY_STEP_KEYS.map(k => {
+          const t = totals.target[k];
+          const c = totals.steps[k] || 0;
+          const isDone = c >= t;
+          const isActive = dailyState.activeStep === k;
+          return `<button class="daily-step-pill ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}" onclick="selectDailyStep('${k}')">
+            <span class="daily-step-name">${isDone ? '✓ ' : ''}${DAILY_STEP_META[k].label}</span>
+            <span class="daily-step-cnt">${Math.min(c, t)}/${t}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderDaily() {
+  ensureDailyToday();
+  const dashHtml = renderDailyDashboardHtml();
+  const stageEl = document.getElementById('methodStage');
+  const totals = getDailyTotals();
+  const step = dailyState.activeStep;
+  let bodyHtml = '';
+
+  if (step === 'done') {
+    const todayNotes = state.stats.notes.filter(n => n.date && getDateKey(new Date(n.date)) === state.daily.today.date).length;
+    bodyHtml = `
+      <div class="method-box" style="text-align:center">
+        <div class="method-meta">
+          <span class="method-tag" style="background:#e9f9ee;color:#166534">День завершён</span>
+          <span>${state.daily.today.date}</span>
+        </div>
+        <div class="method-prompt" style="margin-top:8px">План дня полностью выполнен!</div>
+        <div class="method-sub">Ты прошёл все 5 этапов: слова, контекст, сборку фраз, речь на слух и свой вывод.</div>
+        <div class="daily-done-summary">
+          <div class="daily-stat-box">
+            <div class="daily-stat-val">🔥 ${state.daily.streak}</div>
+            <div class="daily-stat-lbl">Серия дней</div>
+          </div>
+          <div class="daily-stat-box">
+            <div class="daily-stat-val">${totals.done}/${totals.total}</div>
+            <div class="daily-stat-lbl">Выполнено шагов</div>
+          </div>
+          <div class="daily-stat-box">
+            <div class="daily-stat-val">${todayNotes}</div>
+            <div class="daily-stat-lbl">Примеров сегодня</div>
+          </div>
+        </div>
+        <div class="method-actions">
+          <button class="btn btn-primary" onclick="exportData()">Скопировать / Скачать прогресс</button>
+          <button class="btn btn-ghost btn-small" onclick="switchMethod('blitz')">Блиц 60с</button>
+          <button class="btn btn-ghost btn-small" onclick="switchMethod('traps')">Ловушки B2</button>
+          <button class="btn btn-ghost btn-small" onclick="selectDailyStep('cards')">Повторить ещё</button>
+        </div>
+      </div>
+    `;
+  } else if (step === 'cards') {
+    const item = dailyState.item;
+    const { w, dir, revealed } = item;
+    const frontIsEn = dir === 'en-ru';
+    const curCnt = Math.min(totals.steps.cards, totals.target.cards);
+    if (!revealed) {
+      const cloze = maskWord(w.example, w.en);
+      bodyHtml = `
+        <div class="method-box">
+          <div class="method-meta">
+            <span class="method-tag">1. Слова (${curCnt}/${totals.target.cards})</span>
+            <span class="daily-dir-badge">${frontIsEn ? 'EN → RU' : 'RU → EN'}</span>
+          </div>
+          <div class="daily-card-prompt">
+            <div class="card-word-row">
+              <span class="daily-card-word">${escapeHtml(frontIsEn ? w.en : w.ru)}</span>
+              ${frontIsEn ? `<button class="speak-btn" onclick="speak(dailyState.item.w.en)" title="Озвучить">${SPEAKER_SVG}</button>` : ''}
+            </div>
+            ${cloze ? `<div class="daily-card-ex">${cloze}</div>` : ''}
+            <div class="method-sub" style="margin:18px 0 6px">Произнеси перевод и пример вслух, затем проверь</div>
+          </div>
+          <div class="method-actions">
+            <button class="btn btn-primary" onclick="dailyRevealCard()">Показать ответ</button>
+          </div>
+        </div>
+      `;
+    } else {
+      const exHtml = highlightWord(w.example, w.en);
+      bodyHtml = `
+        <div class="method-box">
+          <div class="method-meta">
+            <span class="method-tag">1. Слова (${curCnt}/${totals.target.cards})</span>
+            <span class="daily-dir-badge">${frontIsEn ? 'EN → RU' : 'RU → EN'}</span>
+          </div>
+          <div class="daily-card-prompt">
+            <div class="card-word-row">
+              <span class="daily-card-word">${escapeHtml(w.en)}</span>
+              <button class="speak-btn" onclick="speak(dailyState.item.w.en)" title="Озвучить">${SPEAKER_SVG}</button>
+            </div>
+            <div class="daily-card-tr">${escapeHtml(w.ru)}</div>
+            ${exHtml ? `<div class="daily-card-ex">${exHtml}</div>` : ''}
+          </div>
+          <div class="method-actions" style="margin-top:18px">
+            <button class="btn" onclick="dailyAnswerCard(false)">Не знаю</button>
+            <button class="btn btn-primary" onclick="dailyAnswerCard(true)">Знаю</button>
+          </div>
+        </div>
+      `;
+    }
+  } else if (step === 'context') {
+    const curCnt = Math.min(totals.steps.context, totals.target.context);
+    const { kind, data } = dailyState.item;
+    if (kind === 'cloze') {
+      const before = escapeHtml(data.w.example.slice(0, data.pos.start));
+      const after = escapeHtml(data.w.example.slice(data.pos.end));
+      const blankText = dailyState.answered ? escapeHtml(data.answer) : '______';
+      bodyHtml = `
+        <div class="method-box">
+          <div class="method-meta">
+            <span class="method-tag">2. Контекст (${curCnt}/${totals.target.context})</span>
+            <span>Пропуск B2</span>
+          </div>
+          <div class="method-prompt">${before}<span class="blank">${blankText}</span>${after}</div>
+          <div class="method-sub">Подсказка: ${escapeHtml(data.w.ru)}</div>
+          <div class="options-grid">
+            ${data.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (dailyState.answered) {
+                if (opt === data.answer) cls += ' correct';
+                else if (i === dailyState.pickedIdx) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${dailyState.answered ? 'disabled' : ''} onclick="dailyAnswerContext(${i})">${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${dailyState.answered ? `<div class="feedback-box ${dailyState.lastCorrect?'ok':'err'}">
+            <b>${dailyState.lastCorrect ? 'Точно!' : 'Ошибка — слово отправлено в «Учу».'}</b><br>
+            <b>${escapeHtml(data.w.en)}</b> — ${escapeHtml(data.w.ru)}
+          </div>` : ''}
+          <div class="method-actions">
+            ${dailyState.answered ? `<button class="btn btn-ghost btn-small" onclick="speak(dailyState.item.data.w.example)">Озвучить</button><button class="btn btn-primary" onclick="advanceDailyAfterStep('context')">Дальше →</button>` : ''}
+          </div>
+        </div>
+      `;
+    } else {
+      const parts = data.before.split('___');
+      const display = `${escapeHtml(parts[0])}<span class="blank">${dailyState.answered ? escapeHtml(data.answer) : '______'}</span>${escapeHtml(parts.slice(1).join('___'))}`;
+      bodyHtml = `
+        <div class="method-box">
+          <div class="method-meta">
+            <span class="method-tag">2. Ловушка B2 (${curCnt}/${totals.target.context})</span>
+            <span>${escapeHtml(data.type)}</span>
+          </div>
+          <div class="method-prompt">${display}</div>
+          <div class="method-sub">Выбери грамматически точную форму</div>
+          <div class="options-grid">
+            ${data.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (dailyState.answered) {
+                if (opt === data.answer) cls += ' correct';
+                else if (i === dailyState.pickedIdx) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${dailyState.answered ? 'disabled' : ''} onclick="dailyAnswerContext(${i})">${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${dailyState.answered ? `<div class="feedback-box ${dailyState.lastCorrect?'ok':'err'}">
+            <b>${dailyState.lastCorrect ? 'Ловушка пройдена!' : `Верный вариант: ${escapeHtml(data.answer)}`}</b>
+            <div style="margin-top:6px;font-size:13px">${data.explain}</div>
+          </div>` : ''}
+          <div class="method-actions">
+            ${dailyState.answered ? `<button class="btn btn-ghost btn-small" onclick="speak(dailyState.item.data.text)">Озвучить</button><button class="btn btn-primary" onclick="advanceDailyAfterStep('context')">Дальше →</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+  } else if (step === 'scramble') {
+    const curCnt = Math.min(totals.steps.scramble, totals.target.scramble);
+    const item = dailyState.item;
+    const targetWords = item.text.split(/\s+/);
+    const isFull = dailyState.picked.length === targetWords.length;
+    bodyHtml = `
+      <div class="method-box">
+        <div class="method-meta">
+          <span class="method-tag">3. Сборка фраз (${curCnt}/${totals.target.scramble})</span>
+          <span>${escapeHtml(item.title)}</span>
+        </div>
+        <div class="method-sub">${item.hint ? escapeHtml(item.hint) : 'Собери правильный английский порядок слов'}</div>
+        <div class="scramble-zone">
+          ${dailyState.picked.length ? dailyState.picked.map((id, pos) => {
+            const tok = dailyState.tokens.find(t => t.id === id);
+            return `<button class="token-chip placed" onclick="dailyUnpickToken(${pos})">${escapeHtml(tok.text)}</button>`;
+          }).join('') : '<span style="color:var(--text-muted);font-size:13px;margin:auto">Нажимай на слова ниже…</span>'}
+        </div>
+        <div class="token-bank">
+          ${dailyState.tokens.map(t => `<button class="token-chip ${dailyState.picked.includes(t.id)?'used':''}" onclick="dailyPickToken(${t.id})">${escapeHtml(t.text)}</button>`).join('')}
+        </div>
+        ${dailyState.answered ? `<div class="feedback-box ${dailyState.lastCorrect?'ok':'err'}">
+          <b>${dailyState.lastCorrect ? 'Идеально собранная фраза!' : 'Есть ошибка в порядке слов.'}</b><br>
+          Эталон: <b>${escapeHtml(item.text)}</b>
+          ${item.rule ? `<div style="margin-top:8px;font-size:13px;opacity:.9">${item.rule}</div>` : ''}
+        </div>` : ''}
+        <div class="method-actions">
+          ${!dailyState.answered ? `
+            <button class="btn btn-ghost btn-small" onclick="dailyHintScramble()">Подсказка (+1 слово)</button>
+            <button class="btn btn-ghost btn-small" onclick="dailyState.picked=[]; renderDaily()">Очистить</button>
+            ${isFull ? `<button class="btn btn-primary" onclick="dailyCheckScramble()">Проверить</button>` : ''}
+          ` : `
+            <button class="btn btn-ghost btn-small" onclick="speak(dailyState.item.text)">Озвучить</button>
+            <button class="btn btn-primary" onclick="advanceDailyAfterStep('scramble')">Дальше →</button>
+          `}
+        </div>
+      </div>
+    `;
+  } else if (step === 'shadow') {
+    const curCnt = Math.min(totals.steps.shadow, totals.target.shadow);
+    const { w, text } = dailyState.item;
+    const isRec = dailyState.recognizing && dailyState.recTarget === 'shadow';
+    let matchInfo = '';
+    if (dailyState.answered && dailyState.shadowText.trim()) {
+      const ok = normText(dailyState.shadowText) === normText(text);
+      matchInfo = `<div style="margin-top:6px;font-size:12px;opacity:.85">Ты сказал/напечатал: <i>${escapeHtml(dailyState.shadowText)}</i> ${ok ? '— точное совпадение!' : ''}</div>`;
+    }
+    bodyHtml = `
+      <div class="method-box">
+        <div class="method-meta">
+          <span class="method-tag">4. Слух и речь (${curCnt}/${totals.target.shadow})</span>
+          <select class="mini-select" style="padding:3px 8px;font-size:12px" onchange="dailyState.shadowRate=parseFloat(this.value)">
+            <option value="0.95" ${dailyState.shadowRate===0.95?'selected':''}>Скорость 1.0x</option>
+            <option value="0.75" ${dailyState.shadowRate===0.75?'selected':''}>Медленно 0.75x</option>
+          </select>
+        </div>
+        <div style="text-align:center;margin:10px 0 14px">
+          <button class="btn btn-primary" onclick="speak(dailyState.item.text, dailyState.shadowRate)">🔊 Прослушать фразу</button>
+        </div>
+        <div class="method-sub">Повтори фразу вслух, стараясь скопировать ритм и интонацию. При желании проверь себя голосом или текстом.</div>
+        <input type="text" class="audio-input" id="dailyShadowInput" placeholder="Необязательно: впечатай или надиктуй услышанное..." ${dailyState.answered?'disabled':''} value="${escapeHtml(dailyState.shadowText)}" oninput="dailyState.shadowText=this.value">
+        <div class="method-actions" style="margin-bottom:12px">
+          ${!dailyState.answered ? `
+            ${SpeechRecCtor ? `<button class="mic-btn ${isRec?'recording':''}" onclick="toggleSpeechRec('shadow')">${isRec ? '⏹ Остановить запись' : '🎙 Проверить произношение'}</button>` : ''}
+            <button class="btn btn-primary" onclick="dailyRevealShadow()">✓ Проговорил вслух — показать фразу</button>
+          ` : `
+            <button class="btn btn-ghost btn-small" onclick="speak(dailyState.item.text, dailyState.shadowRate)">🔊 Ещё раз</button>
+            <button class="btn btn-primary" onclick="advanceDailyAfterStep('shadow')">Дальше →</button>
+          `}
+        </div>
+        ${dailyState.answered ? `<div class="feedback-box ok">
+          <b>${escapeHtml(text)}</b><br>
+          <span style="font-size:13px">${escapeHtml(w.en)} — ${escapeHtml(w.ru)}</span>
+          ${matchInfo}
+        </div>` : ''}
+      </div>
+    `;
+  } else if (step === 'speak') {
+    const curCnt = Math.min(totals.steps.speak, totals.target.speak);
+    const { w, g } = dailyState.item;
+    const isRec = dailyState.recognizing && dailyState.recTarget === 'speak';
+    bodyHtml = `
+      <div class="method-box">
+        <div class="method-meta">
+          <span class="method-tag">5. Своя речь (${curCnt}/${totals.target.speak})</span>
+          <span>Грамматика дня</span>
+        </div>
+        <div class="method-prompt" style="font-size:18px">
+          Скажи или напиши своё предложение со словом <mark style="padding:2px 6px;border-radius:6px;background:var(--bg-soft)">${escapeHtml(w.en)}</mark> и правилом <b>${escapeHtml(g.title)}</b>
+        </div>
+        <div class="method-sub">${escapeHtml(w.ru)}</div>
+        <textarea class="synth-textarea" id="dailySpeakInput" placeholder="Напиши или надиктуй своё реальное предложение..." oninput="dailyState.speakDraft=this.value">${escapeHtml(dailyState.speakDraft)}</textarea>
+        <div class="method-actions">
+          ${SpeechRecCtor ? `<button class="mic-btn ${isRec?'recording':''}" onclick="toggleSpeechRec('speak')">${isRec ? '⏹ Стоп' : '🎙 Надиктовать'}</button>` : ''}
+          <button class="btn btn-ghost btn-small" onclick="if(dailyState.speakDraft.trim()) speak(dailyState.speakDraft.trim()); else showToast('Сначала введи текст')">🔊 Прослушать свой текст</button>
+          <button class="btn btn-ghost btn-small" onclick="dailyState.speakHint=!dailyState.speakHint; renderDaily()">${dailyState.speakHint ? 'Скрыть формулу' : 'Подсказка'}</button>
+          <button class="btn btn-primary" onclick="dailySaveSpeak()">Сохранить и дальше →</button>
+        </div>
+        ${dailyState.speakHint ? `<div class="feedback-box" style="margin-top:14px">
+          <div>${g.rule}</div>
+          <div style="margin-top:8px"><b>Пример слова:</b> ${escapeHtml(w.example)}</div>
+          <div style="margin-top:4px"><b>Пример правила:</b> ${escapeHtml(g.examples[0] || '')}</div>
+        </div>` : ''}
+      </div>
+    `;
+  }
+
+  stageEl.innerHTML = dashHtml + bodyHtml;
+}
+
+function dailyRevealCard() {
+  if (!dailyState.item) return;
+  dailyState.item.revealed = true;
+  if (state.autoplay) speak(dailyState.item.w.en);
+  renderDaily();
+}
+
+function dailyAnswerCard(isKnown) {
+  const w = dailyState.item && dailyState.item.w;
+  if (!w) return;
+  state.words[w.en] = { status: isKnown ? 'known' : 'learning', lastSeen: Date.now() };
+  saveWords();
+  logAttempt(w.en, isKnown);
+  advanceDailyAfterStep('cards');
+}
+
+function dailyAnswerContext(idx) {
+  if (dailyState.answered) return;
+  dailyState.answered = true;
+  dailyState.pickedIdx = idx;
+  const { kind, data } = dailyState.item;
+  const ok = data.options[idx] === data.answer;
+  dailyState.lastCorrect = ok;
+  const wordEn = kind === 'cloze' ? data.w.en : data.wordEn;
+  logAttempt(wordEn, ok);
+  if (state.autoplay) speak(kind === 'cloze' ? data.w.example : data.text);
+  renderDaily();
+}
+
+function dailyPickToken(id) {
+  if (dailyState.answered || dailyState.picked.includes(id)) return;
+  dailyState.picked.push(id);
+  renderDaily();
+}
+function dailyUnpickToken(pos) {
+  if (dailyState.answered) return;
+  dailyState.picked.splice(pos, 1);
+  renderDaily();
+}
+function dailyHintScramble() {
+  if (dailyState.answered) return;
+  const target = dailyState.item.text.split(/\s+/);
+  let validLen = 0;
+  while (validLen < dailyState.picked.length) {
+    const t = dailyState.tokens.find(x => x.id === dailyState.picked[validLen]);
+    if (t && t.text === target[validLen]) validLen++;
+    else break;
+  }
+  dailyState.picked = dailyState.picked.slice(0, validLen);
+  if (validLen < target.length) {
+    const nextTok = dailyState.tokens.find(x => x.text === target[validLen] && !dailyState.picked.includes(x.id));
+    if (nextTok) dailyState.picked.push(nextTok.id);
+  }
+  renderDaily();
+}
+function dailyCheckScramble() {
+  const built = dailyState.picked.map(id => dailyState.tokens.find(t => t.id === id).text).join(' ');
+  const ok = built.trim().toLowerCase() === dailyState.item.text.trim().toLowerCase();
+  dailyState.answered = true;
+  dailyState.lastCorrect = ok;
+  logAttempt(dailyState.item.wordEn, ok);
+  if (state.autoplay) speak(dailyState.item.text);
+  renderDaily();
+}
+
+function dailyRevealShadow() {
+  stopSpeechRecognition();
+  const inp = document.getElementById('dailyShadowInput');
+  if (inp) dailyState.shadowText = inp.value;
+  dailyState.answered = true;
+  dailyState.lastCorrect = true;
+  logAttempt(dailyState.item.w.en, true);
+  renderDaily();
+}
+
+function dailySaveSpeak() {
+  stopSpeechRecognition();
+  const inp = document.getElementById('dailySpeakInput');
+  const text = (inp ? inp.value : dailyState.speakDraft).trim();
+  if (!text) return showToast('Сначала напиши или надиктуй предложение');
+  const { w, g } = dailyState.item;
+  state.stats.notes.unshift({ word: w.en, grammar: g.title, text, date: Date.now() });
+  if (state.stats.notes.length > 50) state.stats.notes.pop();
+  logAttempt(w.en, true);
+  showToast('Сохранено в блокнот!');
+  advanceDailyAfterStep('speak');
+}
+
+/* --- 1. CLOZE (ПРОПУСКИ В КОНТЕКСТЕ) --- */
+function loadCloze() {
+  mState.current = buildClozeQuestion(getMethodWordPool());
+  renderCloze();
+}
+
+function renderCloze() {
+  const { w, pos, answer, options } = mState.current;
+  const before = escapeHtml(w.example.slice(0, pos.start));
+  const after = escapeHtml(w.example.slice(pos.end));
+  const blankText = mState.answered ? escapeHtml(answer) : '______';
+
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag">Контекст (Cloze)</span>
+        <span>Решено: ${state.stats.solved}</span>
+      </div>
+      <div class="method-prompt">${before}<span class="blank">${blankText}</span>${after}</div>
+      <div class="method-sub">Подсказка: ${escapeHtml(w.ru)}</div>
+      <div class="options-grid">
+        ${options.map((opt, i) => `<button class="opt-btn" id="opt-${i}" onclick="answerCloze(${i})">${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div id="methodFeedback"></div>
+      <div class="method-actions">
+        ${mState.answered ? `<button class="btn btn-ghost btn-small" onclick="speak(mState.current.w.example)">Озвучить</button><button class="btn btn-primary" onclick="nextMethodItem()">Дальше →</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answerCloze(idx) {
+  if (mState.answered) return;
+  mState.answered = true;
+  const { w, answer, options } = mState.current;
+  const ok = options[idx] === answer;
+  logAttempt(w.en, ok);
+  renderCloze();
+  options.forEach((opt, i) => {
+    const b = document.getElementById('opt-' + i);
+    b.disabled = true;
+    if (opt === answer) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+  document.getElementById('methodFeedback').innerHTML = `<div class="feedback-box ${ok?'ok':'err'}">
+    <b>${ok ? 'Точно!' : 'Ошибка — слово отправлено в «Учу».'}</b><br>
+    <b>${escapeHtml(w.en)}</b> — ${escapeHtml(w.ru)}
+  </div>`;
+  if (state.autoplay) speak(w.example);
+}
+
+/* --- 2. SCRAMBLE (СБОРКА ПРЕДЛОЖЕНИЯ) --- */
+function loadScramble() {
+  let pool = [];
+  if (mState.focusGrammarIdx !== null) {
+    const g = GRAMMAR[mState.focusGrammarIdx];
+    g.examples.forEach(ex => {
+      const c = cleanGrammarExample(ex);
+      if (c.text.split(/\s+/).length >= 4) pool.push({ text: c.text, hint: c.hint, title: g.title, rule: g.rule, wordEn: null });
+    });
+  } else {
+    if (mState.source !== 'words') {
+      GRAMMAR.forEach(g => g.examples.forEach(ex => {
+        const c = cleanGrammarExample(ex);
+        if (c.text.split(/\s+/).length >= 4 && c.text.split(/\s+/).length <= 14) {
+          pool.push({ text: c.text, hint: c.hint, title: g.title, rule: g.rule, wordEn: null });
+        }
+      }));
+    }
+    if (mState.source !== 'grammar') {
+      getMethodWordPool().forEach(w => {
+        if (w.example && w.example.split(/\s+/).length >= 4 && w.example.split(/\s+/).length <= 14) {
+          pool.push({ text: w.example.trim(), hint: `Ключ: ${w.ru}`, title: w.en, rule: `<b>${escapeHtml(w.en)}</b> — ${escapeHtml(w.ru)}`, wordEn: w.en });
+        }
+      });
+    }
+  }
+  const item = pickRandom(pool.length ? pool : [{ text: "If I were you, I would take this job offer.", hint: "2nd Conditional", title: "Conditionals", rule: "", wordEn: null }]);
+  const words = item.text.split(/\s+/);
+  let shuffled = shuffleArr(words.map((t, i) => ({ id: i, text: t })));
+  if (shuffled.map(x => x.text).join(' ') === item.text && shuffled.length > 1) shuffled.reverse();
+
+  mState.current = item;
+  mState.tokens = shuffled;
+  mState.picked = [];
+  renderScramble();
+}
+
+function renderScramble() {
+  const item = mState.current;
+  const targetWords = item.text.split(/\s+/);
+  const isFull = mState.picked.length === targetWords.length;
+
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag">Сборка фразы</span>
+        <span>${escapeHtml(item.title)}</span>
+      </div>
+      <div class="method-sub">${item.hint ? escapeHtml(item.hint) : 'Собери правильный английский порядок слов'}</div>
+      <div class="scramble-zone">
+        ${mState.picked.length ? mState.picked.map((id, pos) => {
+          const tok = mState.tokens.find(t => t.id === id);
+          return `<button class="token-chip placed" onclick="unpickToken(${pos})">${escapeHtml(tok.text)}</button>`;
+        }).join('') : '<span style="color:var(--text-muted);font-size:13px;margin:auto">Нажимай на слова ниже…</span>'}
+      </div>
+      <div class="token-bank">
+        ${mState.tokens.map(t => `<button class="token-chip ${mState.picked.includes(t.id)?'used':''}" onclick="pickToken(${t.id})">${escapeHtml(t.text)}</button>`).join('')}
+      </div>
+      <div id="methodFeedback">
+        ${mState.answered ? `<div class="feedback-box ${mState.lastCorrect?'ok':'err'}">
+          <b>${mState.lastCorrect ? 'Идеально собранная фраза!' : 'Есть ошибка в порядке слов.'}</b><br>
+          Эталон: <b>${escapeHtml(item.text)}</b>
+          ${item.rule ? `<div style="margin-top:8px;font-size:13px;opacity:.9">${item.rule}</div>` : ''}
+        </div>` : ''}
+      </div>
+      <div class="method-actions">
+        ${!mState.answered ? `
+          <button class="btn btn-ghost btn-small" onclick="hintScramble()">Подсказка (+1 слово)</button>
+          <button class="btn btn-ghost btn-small" onclick="mState.picked=[]; renderScramble()">Очистить</button>
+          ${isFull ? `<button class="btn btn-primary" onclick="checkScramble()">Проверить</button>` : ''}
+        ` : `
+          <button class="btn btn-ghost btn-small" onclick="speak(mState.current.text)">Озвучить</button>
+          <button class="btn btn-primary" onclick="nextMethodItem()">Дальше →</button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function pickToken(id) {
+  if (mState.answered || mState.picked.includes(id)) return;
+  mState.picked.push(id);
+  renderScramble();
+}
+function unpickToken(pos) {
+  if (mState.answered) return;
+  mState.picked.splice(pos, 1);
+  renderScramble();
+}
+function hintScramble() {
+  if (mState.answered) return;
+  const target = mState.current.text.split(/\s+/);
+  let validLen = 0;
+  while (validLen < mState.picked.length) {
+    const t = mState.tokens.find(x => x.id === mState.picked[validLen]);
+    if (t && t.text === target[validLen]) validLen++;
+    else break;
+  }
+  mState.picked = mState.picked.slice(0, validLen);
+  if (validLen < target.length) {
+    const nextTok = mState.tokens.find(x => x.text === target[validLen] && !mState.picked.includes(x.id));
+    if (nextTok) mState.picked.push(nextTok.id);
+  }
+  renderScramble();
+}
+function checkScramble() {
+  const built = mState.picked.map(id => mState.tokens.find(t => t.id === id).text).join(' ');
+  const ok = built.trim().toLowerCase() === mState.current.text.trim().toLowerCase();
+  mState.answered = true;
+  mState.lastCorrect = ok;
+  logAttempt(mState.current.wordEn, ok);
+  renderScramble();
+  if (state.autoplay) speak(mState.current.text);
+}
+
+/* --- 3. TRAPS (АВТО-ГЕНЕРАТОР ЛОВУШЕК B2) --- */
+const VERB_TRAPS = {
+  went: ['go', 'will go', 'have gone'],
+  left: ['leave', 'will leave', 'have left'],
+  found: ['find', 'will find', 'would find'],
+  knew: ['know', 'will know', 'would know'],
+  lived: ['live', 'will live', 'would live'],
+  got: ['get', 'will get', 'have got'],
+  talked: ['talk', 'will talk', 'would talk'],
+  thought: ['think', 'will think', 'would think'],
+  returned: ['return', 'will return', 'have returned'],
+  were: ['would be', 'will be', 'have been'],
+  had: ['have', 'will have', 'would have'],
+  "hadn't": ["don't", "won't", "wouldn't"],
+  "didn't": ["don't", "won't", "wouldn't"]
+};
+const CONNECTOR_POOL = ['unless', 'although', 'despite', 'however', 'whereas', 'otherwise', 'consequently', 'nevertheless', 'moreover', 'furthermore'];
+const PREP_POOL = ['on', 'to', 'for', 'of', 'with', 'in', 'into', 'from', 'at', 'about'];
+
+function buildTrapQuestions(wordPoolOverride, sourceOverride, focusGrammarOverride) {
+  const traps = [];
+  const sentences = [];
+  const srcMode = sourceOverride !== undefined ? sourceOverride : mState.source;
+  const gFocus = focusGrammarOverride !== undefined ? focusGrammarOverride : mState.focusGrammarIdx;
+  const wPool = wordPoolOverride || getMethodWordPool();
+
+  if (gFocus !== null && GRAMMAR[gFocus]) {
+    const g = GRAMMAR[gFocus];
+    g.examples.forEach(ex => sentences.push({ text: cleanGrammarExample(ex).text, title: g.title, explain: g.rule, wordEn: null }));
+  } else {
+    if (srcMode !== 'words') {
+      GRAMMAR.forEach(g => g.examples.forEach(ex => sentences.push({ text: cleanGrammarExample(ex).text, title: g.title, explain: g.rule, wordEn: null })));
+    }
+    if (srcMode !== 'grammar') {
+      wPool.forEach(w => {
+        if (w.example) sentences.push({ text: w.example, title: w.en, explain: `<b>${escapeHtml(w.en)}</b> — ${escapeHtml(w.ru)}`, wordEn: w.en });
+      });
+    }
+  }
+
+  sentences.forEach(s => {
+    const t = s.text;
+    // 1) Двойное had had
+    if (/\bhad had\b/i.test(t)) {
+      traps.push({ type: '3rd Conditional (had had)', before: t.replace(/\bhad had\b/i, '___'), answer: 'had had', options: shuffleArr(['had had', 'had', 'would have had', 'have had']), ...s });
+      return;
+    }
+    // 2) would/wouldn't/could have + V3
+    const mCond3 = t.match(/\b(wouldn't have|would have|couldn't have|could have)\s+([a-z]+)\b/i);
+    if (mCond3) {
+      const ans = mCond3[1];
+      const neg = ans.includes("n't");
+      const dist = neg ? ["wouldn't", "hadn't", "won't have"] : ['would', 'had', 'will have'];
+      traps.push({ type: '3rd Conditional', before: t.replace(mCond3[1], '___'), answer: ans, options: shuffleArr([ans, ...dist]), ...s });
+      return;
+    }
+    // 3) Unreal Past: Wish / If only / High time / If I were
+    const mUnreal = t.match(/\b(It's high time|It's time|I wish|If only|If I|If he|If she|If it)\s+(?:(we|you|I|he|she|they|this \w+|proper \w+)\s+)?(went|left|found|knew|lived|got|talked|thought|returned|were|hadn't|didn't|had)\b/i);
+    if (mUnreal && VERB_TRAPS[mUnreal[3].toLowerCase()]) {
+      const ans = mUnreal[3];
+      const dist = VERB_TRAPS[ans.toLowerCase()];
+      const idx = t.indexOf(mUnreal[0]) + mUnreal[0].lastIndexOf(ans);
+      const masked = t.slice(0, idx) + '___' + t.slice(idx + ans.length);
+      traps.push({ type: 'Unreal Past / Conditional', before: masked, answer: ans, options: shuffleArr([ans, ...dist]), ...s });
+      return;
+    }
+    // 4) Connectors
+    for (const conn of CONNECTOR_POOL) {
+      const rx = new RegExp(`\\b${conn}\\b`, 'i');
+      const m = t.match(rx);
+      if (m) {
+        const ans = m[0];
+        const dist = shuffleArr(CONNECTOR_POOL.filter(c => c !== conn)).slice(0, 3);
+        const cap = ans[0] === ans[0].toUpperCase();
+        const opts = shuffleArr([ans, ...dist.map(d => cap ? d[0].toUpperCase() + d.slice(1) : d)]);
+        traps.push({ type: 'Связки и союзы B2', before: t.replace(rx, '___'), answer: ans, options: opts, ...s });
+        return;
+      }
+    }
+    // 5) Предлоги из устойчивых связок WORDS
+    if (s.wordEn && !s.wordEn.includes('+')) {
+      const pm = s.wordEn.match(/\b(on|to|for|of|with|in|into|from|at|about)\b/i);
+      const pos = findWordInExample(t, s.wordEn);
+      if (pm && pos) {
+        const sub = t.slice(pos.start, pos.end);
+        const subRx = new RegExp(`\\b${pm[1]}\\b`, 'i');
+        if (subRx.test(sub)) {
+          const ans = sub.match(subRx)[0];
+          const maskedSub = sub.replace(subRx, '___');
+          const dist = shuffleArr(PREP_POOL.filter(p => p !== ans.toLowerCase())).slice(0, 3);
+          traps.push({ type: 'Ловушка предлогов', before: t.slice(0, pos.start) + maskedSub + t.slice(pos.end), answer: ans, options: shuffleArr([ans, ...dist]), ...s });
+        }
+      }
+    }
+  });
+
+  return traps;
+}
+
+function loadTrap() {
+  let traps = buildTrapQuestions();
+  if (!traps.length) traps = buildTrapQuestions(WORDS, 'mix', null);
+  if (!traps.length) {
+    traps = [{
+      type: 'Unreal Past',
+      before: "It's high time we ___ to the airport.",
+      answer: 'went',
+      options: shuffleArr(['went', 'go', 'will go', 'have gone']),
+      text: "It's high time we went to the airport.",
+      title: "It's high time + Past Simple",
+      explain: "После <code>It's high time + подлежащее</code> глагол ставится в Past Simple.",
+      wordEn: null
+    }];
+  }
+  mState.current = pickRandom(traps);
+  renderTrap();
+}
+
+function renderTrap() {
+  const q = mState.current;
+  const parts = q.before.split('___');
+  const display = `${escapeHtml(parts[0])}<span class="blank">${mState.answered ? escapeHtml(q.answer) : '______'}</span>${escapeHtml(parts.slice(1).join('___'))}`;
+
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag">${escapeHtml(q.type)}</span>
+        <span>${escapeHtml(q.title)}</span>
+      </div>
+      <div class="method-prompt">${display}</div>
+      <div class="method-sub">Выбери грамматически точную форму</div>
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `<button class="opt-btn" id="trap-${i}" onclick="answerTrap(${i})">${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div id="methodFeedback"></div>
+      <div class="method-actions">
+        ${mState.answered ? `<button class="btn btn-ghost btn-small" onclick="speak(mState.current.text)">Озвучить</button><button class="btn btn-primary" onclick="nextMethodItem()">Дальше →</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answerTrap(idx) {
+  if (mState.answered) return;
+  mState.answered = true;
+  const q = mState.current;
+  const ok = q.options[idx] === q.answer;
+  logAttempt(q.wordEn, ok);
+  renderTrap();
+  q.options.forEach((opt, i) => {
+    const b = document.getElementById('trap-' + i);
+    b.disabled = true;
+    if (opt === q.answer) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+  document.getElementById('methodFeedback').innerHTML = `<div class="feedback-box ${ok?'ok':'err'}">
+    <b>${ok ? 'Ловушка пройдена!' : `Верный вариант: ${escapeHtml(q.answer)}`}</b>
+    <div style="margin-top:6px;font-size:13px">${q.explain}</div>
+  </div>`;
+  if (state.autoplay) speak(q.text);
+}
+
+/* --- 4. AUDIO (ДИКТАНТ НА СЛУХ) --- */
+function loadAudio() {
+  const pool = getMethodWordPool().filter(w => !w.en.includes('+') && !w.en.includes('...') && (mState.audioType === 'word' || w.example));
+  const w = pickRandom(pool.length ? pool : WORDS);
+  const target = mState.audioType === 'sentence' && w.example ? w.example : w.en;
+  mState.current = { w, target, userText: '' };
+  renderAudio();
+  speak(target, mState.audioRate);
+}
+
+function renderAudio() {
+  const { w, target } = mState.current;
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag">На слух (${mState.audioType === 'word' ? 'фраза' : 'предложение'})</span>
+        <span>Скорость ${mState.audioRate}x</span>
+      </div>
+      <div style="text-align:center;margin:14px 0 20px">
+        <button class="btn btn-primary" onclick="speak(mState.current.target, mState.audioRate)">🔊 Прослушать ещё раз</button>
+      </div>
+      <div class="method-sub">${mState.audioType === 'word' ? 'Впечатай услышанную фразу (или проверь себя устно)' : 'Впечатай услышанное предложение'}</div>
+      <input type="text" class="audio-input" id="audioInput" placeholder="Введи то, что услышал..." ${mState.answered?'disabled':''} value="${escapeHtml(mState.current.userText)}" onkeydown="if(event.key==='Enter'){ event.preventDefault(); if(!mState.answered) checkAudio(); else nextMethodItem(); }">
+      <div id="methodFeedback">
+        ${mState.answered ? `<div class="feedback-box ${mState.lastCorrect?'ok':'err'}">
+          <b>${mState.lastCorrect ? 'Отличный слух!' : 'Сравни с оригиналом:'}</b><br>
+          <b>${escapeHtml(target)}</b><br>
+          <span style="font-size:13px">${escapeHtml(w.en)} — ${escapeHtml(w.ru)}</span>
+        </div>` : ''}
+      </div>
+      <div class="method-actions">
+        ${!mState.answered ? `
+          <button class="btn btn-primary" onclick="checkAudio()">Проверить текст</button>
+          <button class="btn btn-ghost btn-small" onclick="revealAudioOral()">Показать ответ (устно)</button>
+        ` : `<button class="btn btn-primary" onclick="nextMethodItem()">Дальше →</button>`}
+      </div>
+    </div>
+  `;
+  if (!mState.answered) setTimeout(() => { const inp = document.getElementById('audioInput'); if (inp) inp.focus(); }, 30);
+}
+
+function checkAudio() {
+  const inp = document.getElementById('audioInput');
+  const val = inp ? inp.value : '';
+  mState.current.userText = val;
+  const ok = normText(val) === normText(mState.current.target);
+  mState.answered = true;
+  mState.lastCorrect = ok;
+  logAttempt(mState.current.w.en, ok);
+  renderAudio();
+}
+function revealAudioOral() {
+  mState.answered = true;
+  mState.lastCorrect = true;
+  renderAudio();
+}
+
+/* --- 5. BLITZ 60S (СПИДРАН НА РЕФЛЕКС) --- */
+function renderBlitzScreen() {
+  if (!mState.blitzRunning) {
+    const mistakesHtml = mState.blitzMistakes.length ? `
+      <div class="feedback-box err" style="text-align:left;margin-top:16px">
+        <b>Ошибки раунда (добавлены в «Учу»):</b>
+        <ul style="margin:8px 0 0 18px">${mState.blitzMistakes.map(w => `<li><b>${escapeHtml(w.en)}</b> — ${escapeHtml(w.ru)}</li>`).join('')}</ul>
+      </div>` : '';
+    document.getElementById('methodStage').innerHTML = `
+      <div class="method-box" style="text-align:center">
+        <div class="method-meta"><span class="method-tag">Блиц 60 секунд</span><span>Рекорд: ${state.stats.bestBlitz}</span></div>
+        <div class="method-prompt" style="margin-top:10px">${mState.blitzScore ? `Счёт: ${mState.blitzScore}` : 'Проверка рефлекса'}</div>
+        <div class="method-sub">Выбирай перевод максимально быстро (${state.direction.toUpperCase()}). Ошибки автоматически попадут в «Учу».</div>
+        <button class="btn btn-primary" onclick="startBlitz()">Старт 60 сек</button>
+        ${mistakesHtml}
+      </div>
+    `;
+    return;
+  }
+  const { w, options } = mState.current;
+  const frontIsEn = state.direction === 'en-ru';
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag" id="blitzTimeTag">⏱ ${mState.blitzTime}с</span>
+        <span>Счёт: <b>${mState.blitzScore}</b> · Серия: 🔥${mState.blitzStreak}</span>
+      </div>
+      <div class="blitz-bar"><div class="blitz-fill" id="blitzFillBar" style="width:${(mState.blitzTime/60)*100}%"></div></div>
+      <div class="method-prompt">${escapeHtml(frontIsEn ? w.en : w.ru)}</div>
+      <div class="options-grid">
+        ${options.map((opt, i) => `<button class="opt-btn" onclick="answerBlitz(${i})">${escapeHtml(opt)}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function startBlitz() {
+  stopBlitz();
+  mState.blitzRunning = true;
+  mState.blitzTime = 60;
+  mState.blitzScore = 0;
+  mState.blitzStreak = 0;
+  mState.blitzMistakes = [];
+  nextBlitzCard();
+  mState.blitzTimer = setInterval(() => {
+    mState.blitzTime--;
+    if (mState.blitzTime <= 0) {
+      stopBlitz();
+      if (mState.blitzScore > state.stats.bestBlitz) { state.stats.bestBlitz = mState.blitzScore; saveStats(); }
+      renderBlitzScreen();
+    } else {
+      const tag = document.getElementById('blitzTimeTag');
+      const fill = document.getElementById('blitzFillBar');
+      if (tag) tag.textContent = `⏱ ${mState.blitzTime}с`;
+      if (fill) fill.style.width = `${(mState.blitzTime/60)*100}%`;
+    }
+  }, 1000);
+}
+
+function nextBlitzCard() {
+  const pool = getMethodWordPool();
+  const w = pickRandom(pool.length >= 4 ? pool : WORDS);
+  const frontIsEn = state.direction === 'en-ru';
+  const answer = frontIsEn ? w.ru : w.en;
+  const dist = shuffleArr(WORDS.filter(x => x.en !== w.en)).slice(0, 3).map(x => frontIsEn ? x.ru : x.en);
+  mState.current = { w, answer, options: shuffleArr([answer, ...dist]) };
+  renderBlitzScreen();
+}
+
+function answerBlitz(idx) {
+  if (!mState.blitzRunning) return;
+  const { w, answer, options } = mState.current;
+  const ok = options[idx] === answer;
+  logAttempt(w.en, ok);
+  if (ok) { mState.blitzScore++; mState.blitzStreak++; }
+  else {
+    mState.blitzStreak = 0;
+    if (!mState.blitzMistakes.some(x => x.en === w.en)) mState.blitzMistakes.push(w);
+  }
+  nextBlitzCard();
+}
+
+/* --- 6. SYNTHESIS (АКТИВНЫЙ ВЫВОД: СЛОВО + ГРАММАТИКА) --- */
+function loadSynthesis() {
+  const pool = getMethodWordPool().filter(w => !w.en.includes('+'));
+  mState.synthWord = pickRandom(pool.length ? pool : WORDS);
+  if (mState.focusGrammarIdx !== null) mState.synthGrammarIdx = mState.focusGrammarIdx;
+  else mState.synthGrammarIdx = Math.floor(Math.random() * GRAMMAR.length);
+  mState.synthShowHint = false;
+  renderSynthesis();
+}
+
+function renderSynthesis() {
+  const w = mState.synthWord || WORDS[0];
+  const g = GRAMMAR[mState.synthGrammarIdx] || GRAMMAR[0];
+
+  document.getElementById('methodStage').innerHTML = `
+    <div class="method-box">
+      <div class="method-meta">
+        <span class="method-tag">Активный вывод (Синтез)</span>
+        <select class="mini-select" style="max-width:240px" onchange="mState.synthGrammarIdx=parseInt(this.value,10); renderSynthesis()">
+          ${GRAMMAR.map((item, i) => `<option value="${i}" ${i===mState.synthGrammarIdx?'selected':''}>${escapeHtml(item.title)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="method-prompt" style="font-size:18px">
+        Соедини слово <mark style="padding:2px 6px;border-radius:6px;background:var(--bg-soft)">${escapeHtml(w.en)}</mark> и правило <b>${escapeHtml(g.title)}</b>
+      </div>
+      <div class="method-sub">${escapeHtml(w.ru)} · Придумай своё реальное предложение</div>
+      <textarea class="synth-textarea" id="synthInput" placeholder="Напиши своё предложение на английском..."></textarea>
+      <div class="method-actions">
+        <button class="btn btn-primary" onclick="saveSynthesisNote()">Сохранить пример</button>
+        <button class="btn btn-ghost btn-small" onclick="mState.synthShowHint=!mState.synthShowHint; renderSynthesis()">${mState.synthShowHint ? 'Скрыть формулу' : 'Подсмотреть формулу'}</button>
+        <button class="btn btn-ghost btn-small" onclick="loadSynthesis()">Другая связка ↻</button>
+      </div>
+      ${mState.synthShowHint ? `
+        <div class="feedback-box" style="margin-top:14px">
+          <div>${g.rule}</div>
+          <div style="margin-top:8px"><b>Пример слова:</b> ${escapeHtml(w.example)}</div>
+          <div style="margin-top:4px"><b>Пример правила:</b> ${escapeHtml(g.examples[0] || '')}</div>
+        </div>
+      ` : ''}
+      ${state.stats.notes.length ? `
+        <div class="notes-list">
+          <div style="font-size:12px;font-weight:600;color:var(--text-muted)">Твои сохранённые предложения (${state.stats.notes.length}):</div>
+          ${state.stats.notes.slice(0, 6).map((n, idx) => `
+            <div class="note-item">
+              <div>
+                <div class="note-meta">${escapeHtml(n.word)} · ${escapeHtml(n.grammar)}</div>
+                <div>${escapeHtml(n.text)}</div>
+              </div>
+              <button class="btn btn-ghost btn-small" style="padding:3px 8px" onclick="deleteNote(${idx})">×</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function saveSynthesisNote() {
+  const inp = document.getElementById('synthInput');
+  const text = (inp ? inp.value : '').trim();
+  if (!text) return showToast('Сначала напиши предложение');
+  const w = mState.synthWord;
+  const g = GRAMMAR[mState.synthGrammarIdx];
+  state.stats.notes.unshift({ word: w.en, grammar: g.title, text, date: Date.now() });
+  if (state.stats.notes.length > 50) state.stats.notes.pop();
+  logAttempt(w.en, true);
+  showToast('Сохранено в твой блокнот!');
+  loadSynthesis();
+}
+function deleteNote(idx) {
+  state.stats.notes.splice(idx, 1);
+  saveStats();
+  renderSynthesis();
+}
+
+/* ---------- WORDS LIST ---------- */
 
 function setFilter(f, btn) {
   state.wordFilter = f;
@@ -1465,51 +3455,31 @@ function renderWords() {
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   const filter = state.wordFilter;
   const list = document.getElementById('wordList');
-
   const items = WORDS.filter(w => {
     const data = state.words[w.en];
     const status = data ? data.status : 'new';
     if (filter !== 'all' && filter !== status) return false;
-    if (!q) return true;
-    return w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q);
+    return !q || w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q);
   });
-
-  if (items.length === 0) {
-    list.innerHTML = '<div class="empty">Ничего не найдено</div>';
-    return;
-  }
-
+  if (!items.length) { list.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
   list.innerHTML = items.map(w => {
-    const data = state.words[w.en];
-    const cls = data ? data.status : '';
+    const cls = state.words[w.en]?.status || '';
     return `<div class="word-row" data-en="${escapeHtml(w.en)}">
       <div class="word-status ${cls}"></div>
       <div class="word-en">${escapeHtml(w.en)}</div>
       <div class="word-ru">${escapeHtml(w.ru)}</div>
     </div>`;
   }).join('');
-
-  list.querySelectorAll('.word-row').forEach(row => {
-    row.onclick = () => cycleWordStatus(row.dataset.en);
-  });
+  list.querySelectorAll('.word-row').forEach(row => { row.onclick = () => cycleWordStatus(row.dataset.en); });
 }
 
 function cycleWordStatus(en) {
   const data = state.words[en];
-  if (!data) {
-    state.words[en] = { status: 'learning', lastSeen: Date.now() };
-  } else if (data.status === 'learning') {
-    data.status = 'known';
-    data.lastSeen = Date.now();
-  } else if (data.status === 'known') {
-    delete state.words[en];
-  }
-  saveWords();
-  renderWords();
-  updateStageCounts();
-  if (document.getElementById('view-trainer').classList.contains('active')) {
-    renderTrainer();
-  }
+  if (!data) state.words[en] = { status: 'learning', lastSeen: Date.now() };
+  else if (data.status === 'learning') { data.status = 'known'; data.lastSeen = Date.now(); }
+  else delete state.words[en];
+  saveWords(); renderWords(); updateStageCounts();
+  if (document.getElementById('view-trainer').classList.contains('active')) renderTrainer();
 }
 
 /* ---------- GRAMMAR ---------- */
@@ -1524,55 +3494,47 @@ function renderGrammar() {
       </div>
       <div class="grammar-body">
         <div class="grammar-rule">${g.rule}</div>
-        <ul class="grammar-examples">
-          ${g.examples.map(e => `<li>${escapeHtml(e)}</li>`).join('')}
-        </ul>
+        <ul class="grammar-examples">${g.examples.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+        <div class="grammar-practice-row">
+          <button class="btn btn-primary btn-small" onclick="practiceGrammarRule(${i})">Собрать примеры правила →</button>
+          <button class="btn btn-ghost btn-small" onclick="mState.focusGrammarIdx=${i}; mState.synthGrammarIdx=${i}; activateTab('methods'); switchMethod('synthesis')">Синтез по правилу</button>
+        </div>
       </div>
     </div>
   `).join('');
-
-  container.querySelectorAll('.grammar-head').forEach(h => {
-    h.onclick = () => h.parentElement.classList.toggle('open');
-  });
+  container.querySelectorAll('.grammar-head').forEach(h => { h.onclick = () => h.parentElement.classList.toggle('open'); });
 }
 
-/* ---------- TABS ---------- */
+/* ---------- TABS & KEYBOARD ---------- */
 
 function activateTab(name) {
+  if (name !== 'methods') {
+    stopBlitz();
+    stopSpeechRecognition();
+  }
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
-
-  if (name === 'trainer') {
-    renderTrainer();
-  } else if (name === 'words') {
-    renderWords();
+  if (name === 'trainer') renderTrainer();
+  else if (name === 'words') renderWords();
+  else if (name === 'methods') {
+    renderMethodFilters();
+    if (mState.method === 'daily') {
+      if (!dailyState.activeStep || (dailyState.activeStep !== 'done' && !dailyState.item)) loadDailyStep();
+      else renderDaily();
+    } else if (!mState.current) {
+      nextMethodItem();
+    }
   }
 }
-
-/* ---------- KEYBOARD ---------- */
 
 document.addEventListener('keydown', e => {
   if (!document.getElementById('view-trainer').classList.contains('active')) return;
   const tag = (document.activeElement && document.activeElement.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-  if (e.key === ' ' || e.key === 'Enter') {
-    e.preventDefault();
-    if (!state.revealed) reveal();
-    else markKnown();
-    return;
-  }
-  if (e.key === 'ArrowRight' || e.key === '2') {
-    if (state.revealed) { e.preventDefault(); markKnown(); }
-    return;
-  }
-  if (e.key === 'ArrowLeft' || e.key === '1') {
-    if (state.revealed) { e.preventDefault(); markLearning(); }
-    return;
-  }
-  if (e.key.toLowerCase() === 's') {
-    speakCurrent();
-  }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!state.revealed) reveal(); else markKnown(); return; }
+  if (e.key === 'ArrowRight' || e.key === '2') { if (state.revealed) { e.preventDefault(); markKnown(); } return; }
+  if (e.key === 'ArrowLeft' || e.key === '1') { if (state.revealed) { e.preventDefault(); markLearning(); } return; }
+  if (e.key.toLowerCase() === 's') speakCurrent();
 });
 
 /* ---------- INIT ---------- */
@@ -1580,17 +3542,10 @@ document.addEventListener('keydown', e => {
 const SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
 
 function init() {
-  loadWords();
-  rebuildList(1);
-  rebuildList(2);
-  rebuildList(3);
-  renderTrainer();
-  renderWords();
-  renderGrammar();
-
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.onclick = () => activateTab(tab.dataset.view);
-  });
+  loadAll();
+  rebuildList(1); rebuildList(2); rebuildList(3);
+  renderTrainer(); renderWords(); renderGrammar();
+  document.querySelectorAll('.tab').forEach(tab => { tab.onclick = () => activateTab(tab.dataset.view); });
 }
 
 init();
